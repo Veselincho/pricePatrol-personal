@@ -7,12 +7,14 @@
   Workflow ("variant B"): day-to-day development and use happen in the
   personal copy. The public template copy is updated rarely, on purpose,
   and only with code. This script mirrors the allow-listed code paths
-  (extension/, backend/, .github/, scripts/, .gitignore, .gitattributes)
+  (extension/, backend/, .github/, .gitignore, .gitattributes)
   into the template copy and resets the template copy's data/ to the empty
   template state (empty prices.json, only .gitkeep in screenshots/).
 
   README.md is intentionally NOT copied: each repository keeps its own
-  README (different audiences).
+  README (different audiences). The scripts/ folder is also NOT copied:
+  this publish script is a maintainer-only tool that lives in the
+  personal copy.
 
   Safety stops (the script refuses to continue when):
     * source and target are the same folder
@@ -96,7 +98,7 @@ if (-not (Test-Path -LiteralPath $Source -PathType Container)) {
     Fail "Source folder does not exist: $Source"
 }
 
-$codeDirs  = @("extension", "backend", ".github", "scripts")
+$codeDirs  = @("extension", "backend", ".github")
 $codeFiles = @(".gitignore", ".gitattributes")
 $selfName  = "publish-template.ps1"
 
@@ -284,7 +286,7 @@ Write-Host "  git -C `"$Target`" status"
 Write-Host "  git -C `"$Target`" diff"
 Write-Host "  (Open data\prices.json too - it must be the empty template.)"
 Write-Host "If it looks right, publish manually:"
-Write-Host "  git -C `"$Target`" add extension backend .github scripts .gitignore .gitattributes data"
+Write-Host "  git -C `"$Target`" add extension backend .github .gitignore .gitattributes data"
 Write-Host "  git -C `"$Target`" add README.md   (only if you edited the template README on purpose)"
 Write-Host "  git -C `"$Target`" commit -m `"Publish template update`""
 Write-Host "  git -C `"$Target`" push origin main"

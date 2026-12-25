@@ -101,7 +101,7 @@ Variant B — **this personal copy is the main development copy**:
    .\scripts\publish-template.ps1
    ```
 
-   The script mirrors `extension/`, `backend/`, `.github/`, `scripts/`,
+   The script mirrors `extension/`, `backend/`, `.github/`,
    `.gitignore` and `.gitattributes` into the template working copy,
    resets its `data/` to the empty template state, scans the copied code
    for `.env` files and secret patterns, and refuses to continue if the
@@ -111,7 +111,9 @@ Variant B — **this personal copy is the main development copy**:
    manually.
 
    `README.md` is intentionally not copied by the script: each repository
-   keeps its own README for its audience.
+   keeps its own README for its audience. The `scripts/` folder is not
+   copied either — the publish script is a maintainer-only tool that lives
+   in this personal copy.
 
 ## Notes
 
