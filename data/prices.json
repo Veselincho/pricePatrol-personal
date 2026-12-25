@@ -16,13 +16,13 @@
       "lastKnownPriceAmount": 50000,
       "lastKnownCurrency": "EUR",
       "lastKnownScreenshotUrl": "/data/screenshots/aecfb56e-20261225_163129.png",
-      "lastCheckedAt": "2026-12-25T16:35:01.800Z",
+      "lastCheckedAt": "2026-12-25T16:55:56.166Z",
       "lastChangedAt": "2026-12-25T15:38:41.054Z",
       "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": false,
       "createdAt": "2026-12-25T15:37:46.648Z",
-      "updatedAt": "2026-12-25T16:35:05.156Z"
+      "updatedAt": "2026-12-25T16:56:02.025Z"
     },
     {
       "id": "277dee46-a8a8-4c05-943d-4aed5f71a65a",
@@ -40,13 +40,13 @@
       "lastKnownPriceAmount": 53000,
       "lastKnownCurrency": "EUR",
       "lastKnownScreenshotUrl": "/data/screenshots/277dee46-20261225_163154.png",
-      "lastCheckedAt": "2026-12-25T16:35:05.157Z",
+      "lastCheckedAt": "2026-12-25T16:55:49.289Z",
       "lastChangedAt": "2026-12-25T15:42:26.295Z",
       "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": false,
       "createdAt": "2026-12-25T15:38:38.026Z",
-      "updatedAt": "2026-12-25T16:35:08.516Z"
+      "updatedAt": "2026-12-25T16:55:56.163Z"
     },
     {
       "id": "2d1c9058-8245-41bc-8fac-a5b5a7ae03a7",
@@ -64,13 +64,13 @@
       "lastKnownPriceAmount": 49800,
       "lastKnownCurrency": "EUR",
       "lastKnownScreenshotUrl": "/data/screenshots/2d1c9058-20261225_163117.png",
-      "lastCheckedAt": "2026-12-25T16:34:55.596Z",
+      "lastCheckedAt": "2026-12-25T16:56:02.027Z",
       "lastChangedAt": "2026-12-25T15:41:56.055Z",
       "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": false,
       "createdAt": "2026-12-25T15:39:31.333Z",
-      "updatedAt": "2026-12-25T16:35:01.800Z"
+      "updatedAt": "2026-12-25T16:56:07.988Z"
     }
   ],
   "snapshots": [
@@ -521,6 +521,96 @@
         "ip": "57.162.25.180",
         "isTor": false,
         "checkedAt": "2026-12-25T16:34:48.375Z",
+        "error": null
+      }
+    },
+    {
+      "id": "0d7b50fb-c5aa-404e-a026-aa5961c85fd9",
+      "watchTargetId": "277dee46-a8a8-4c05-943d-4aed5f71a65a",
+      "productUrl": "https://www.imot.bg/obiava-1a179312194157346-prodava-ednostaen-apartament-grad-vratsa-dabnika",
+      "hostname": "www.imot.bg",
+      "pageTitle": "Продава 1-СТАЕН в град Враца, Дъбника - 40 кв.м / 53 000 € :: imot.bg Обява 157346",
+      "productName": "tec 8/8 etaj",
+      "selector": "div.Price",
+      "priceText": "53 000 € История на цената (1 325 €/m2)",
+      "selectedText": "53 000 € История на цената (1 325 €/m2)",
+      "currency": "EUR",
+      "price": {
+        "amount": 53000,
+        "currency": "EUR"
+      },
+      "capturedAt": "2026-12-25T16:55:49.289Z",
+      "viewport": null,
+      "screenshotUrl": null,
+      "status": "unchanged",
+      "errorMessage": null,
+      "changeType": "unchanged",
+      "priceKey": "53000.00|EUR",
+      "network": {
+        "route": "direct",
+        "ip": "20.120.158.2",
+        "isTor": false,
+        "checkedAt": "2026-12-25T16:55:40.316Z",
+        "error": null
+      }
+    },
+    {
+      "id": "6d6e5075-ff28-4448-9ff9-7936896a7687",
+      "watchTargetId": "aecfb56e-1360-48e6-885c-c1124fdcf8d5",
+      "productUrl": "https://www.imot.bg/obiava-1a178583428593096-prodava-ednostaen-apartament-grad-vratsa-dabnika",
+      "hostname": "www.imot.bg",
+      "pageTitle": "Продава 1-СТАЕН в град Враца, Дъбника - 35 кв.м / 50 000 €, ЦВЕТИ М КОМЕРС :: imot.bg Обява 593096",
+      "productName": "tec tavan",
+      "selector": "div.Price",
+      "priceText": "50 000 € История на цената (1 429 €/m2)",
+      "selectedText": "50 000 € История на цената (1 429 €/m2)",
+      "currency": "EUR",
+      "price": {
+        "amount": 50000,
+        "currency": "EUR"
+      },
+      "capturedAt": "2026-12-25T16:55:56.166Z",
+      "viewport": null,
+      "screenshotUrl": null,
+      "status": "unchanged",
+      "errorMessage": null,
+      "changeType": "unchanged",
+      "priceKey": "50000.00|EUR",
+      "network": {
+        "route": "direct",
+        "ip": "20.120.158.2",
+        "isTor": false,
+        "checkedAt": "2026-12-25T16:55:40.316Z",
+        "error": null
+      }
+    },
+    {
+      "id": "507020d5-13b2-4b5d-87c7-65da1d4764c5",
+      "watchTargetId": "2d1c9058-8245-41bc-8fac-a5b5a7ae03a7",
+      "productUrl": "https://www.imot.bg/obiava-1a177445310801109-prodava-ednostaen-apartament-grad-vratsa-dabnika",
+      "hostname": "www.imot.bg",
+      "pageTitle": "Продава 1-СТАЕН в град Враца, Дъбника - 40 кв.м / 49 800 €, ИМОТИ ЦВЕТКОВ :: imot.bg Обява 801109",
+      "productName": "saniran 8/8 etaj orbita",
+      "selector": "div.Price",
+      "priceText": "49 800 € (1 245 €/m2)",
+      "selectedText": "49 800 € (1 245 €/m2)",
+      "currency": "EUR",
+      "price": {
+        "amount": 49800,
+        "currency": "EUR"
+      },
+      "capturedAt": "2026-12-25T16:56:02.027Z",
+      "viewport": null,
+      "screenshotUrl": null,
+      "status": "unchanged",
+      "errorMessage": null,
+      "changeType": "unchanged",
+      "priceKey": "49800.00|EUR",
+      "network": {
+        "route": "direct",
+        "ip": "20.120.158.2",
+        "isTor": false,
+        "checkedAt": "2026-12-25T16:55:40.316Z",
         "error": null
       }
     }
