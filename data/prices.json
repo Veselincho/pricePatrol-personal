@@ -44,9 +44,9 @@
       "lastChangedAt": "2026-12-25T15:42:26.295Z",
       "lastStatus": "baseline",
       "baselineRequested": false,
-      "screenshotOnEveryCheck": false,
+      "screenshotOnEveryCheck": true,
       "createdAt": "2026-12-25T15:38:38.026Z",
-      "updatedAt": "2026-12-25T16:24:01.556Z"
+      "updatedAt": "2026-12-25T16:24:17.100Z"
     },
     {
       "id": "2d1c9058-8245-41bc-8fac-a5b5a7ae03a7",
