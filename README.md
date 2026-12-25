@@ -60,7 +60,13 @@ occasionally — code only, never data. See
    history and reference screenshots. You can also change
    "Screenshot on every check" later — use the 📷 button on the row in
    the popup or the toggle on the dashboard. Turning it on starts a
-   check immediately.
+   check immediately. The popup shows the last price change, and the
+   dashboard adds overall change/lowest/highest stats plus Run check
+   now and Delete actions. If a site redesign breaks the saved price
+   selector, replace it from the dashboard's Price selector section
+   (CSS, `xpath=...` or a SelectorsHub `page.locator('...')`) — the
+   previous selector is kept for restore and a verification check
+   starts right away.
 
 ## What gets stored
 
