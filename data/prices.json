@@ -47,6 +47,30 @@
       "screenshotOnEveryCheck": true,
       "createdAt": "2026-12-25T15:38:38.026Z",
       "updatedAt": "2026-12-25T15:38:38.026Z"
+    },
+    {
+      "id": "2d1c9058-8245-41bc-8fac-a5b5a7ae03a7",
+      "productUrl": "https://www.imot.bg/obiava-1a177445310801109-prodava-ednostaen-apartament-grad-vratsa-dabnika",
+      "hostname": "www.imot.bg",
+      "pageTitle": "Продава 1-СТАЕН в град Враца, Дъбника - 40 кв.м / 49 800 €, ИМОТИ ЦВЕТКОВ :: imot.bg Обява 801109",
+      "productName": "saniran 8/8 etaj orbita",
+      "selector": "div.Price",
+      "fallbackSelectors": [],
+      "currency": "EUR",
+      "active": true,
+      "checkIntervalMinutes": 5,
+      "lastKnownPriceText": "49800",
+      "lastKnownPriceKey": "49800|EUR",
+      "lastKnownPriceAmount": 49800,
+      "lastKnownCurrency": "EUR",
+      "lastKnownScreenshotUrl": null,
+      "lastCheckedAt": "2026-12-25T15:39:31.333Z",
+      "lastChangedAt": "2026-12-25T15:39:31.333Z",
+      "lastStatus": "manual",
+      "baselineRequested": true,
+      "screenshotOnEveryCheck": false,
+      "createdAt": "2026-12-25T15:39:31.333Z",
+      "updatedAt": "2026-12-25T15:39:31.333Z"
     }
   ],
   "snapshots": [
