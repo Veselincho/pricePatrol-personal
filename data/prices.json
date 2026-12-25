@@ -1,4 +1,29 @@
 {
-  "watchTargets": [],
+  "watchTargets": [
+    {
+      "id": "aecfb56e-1360-48e6-885c-c1124fdcf8d5",
+      "productUrl": "https://www.imot.bg/obiava-1a178583428593096-prodava-ednostaen-apartament-grad-vratsa-dabnika",
+      "hostname": "www.imot.bg",
+      "pageTitle": "Продава 1-СТАЕН в град Враца, Дъбника - 35 кв.м / 50 000 €, ЦВЕТИ М КОМЕРС :: imot.bg Обява 593096",
+      "productName": "tec tavan",
+      "selector": "div.Price",
+      "fallbackSelectors": [],
+      "currency": "EUR",
+      "active": true,
+      "checkIntervalMinutes": 5,
+      "lastKnownPriceText": "50000",
+      "lastKnownPriceKey": "50000|EUR",
+      "lastKnownPriceAmount": 50000,
+      "lastKnownCurrency": "EUR",
+      "lastKnownScreenshotUrl": null,
+      "lastCheckedAt": "2026-12-25T15:37:46.648Z",
+      "lastChangedAt": "2026-12-25T15:37:46.648Z",
+      "lastStatus": "manual",
+      "baselineRequested": true,
+      "screenshotOnEveryCheck": true,
+      "createdAt": "2026-12-25T15:37:46.648Z",
+      "updatedAt": "2026-12-25T15:37:46.648Z"
+    }
+  ],
   "snapshots": []
 }
