@@ -57,7 +57,10 @@ occasionally — code only, never data. See
    confirm. Tick "Screenshot on every check" only if you want a capture
    even when the price is unchanged.
 5. In the popup, click a product row to open its dashboard with price
-   history and reference screenshots.
+   history and reference screenshots. You can also change
+   "Screenshot on every check" later — use the 📷 button on the row in
+   the popup or the toggle on the dashboard. Turning it on starts a
+   check immediately.
 
 ## What gets stored
 
