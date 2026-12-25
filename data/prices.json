@@ -20,9 +20,9 @@
       "lastChangedAt": "2026-12-25T15:38:41.054Z",
       "lastStatus": "unchanged",
       "baselineRequested": false,
-      "screenshotOnEveryCheck": true,
+      "screenshotOnEveryCheck": false,
       "createdAt": "2026-12-25T15:37:46.648Z",
-      "updatedAt": "2026-12-25T16:31:54.698Z"
+      "updatedAt": "2026-12-25T16:33:19.477Z"
     },
     {
       "id": "277dee46-a8a8-4c05-943d-4aed5f71a65a",
