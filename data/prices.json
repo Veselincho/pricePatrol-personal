@@ -68,9 +68,9 @@
       "lastChangedAt": "2026-12-25T15:41:56.055Z",
       "lastStatus": "unchanged",
       "baselineRequested": false,
-      "screenshotOnEveryCheck": true,
+      "screenshotOnEveryCheck": false,
       "createdAt": "2026-12-25T15:39:31.333Z",
-      "updatedAt": "2026-12-25T16:31:29.135Z"
+      "updatedAt": "2026-12-25T16:33:21.526Z"
     }
   ],
   "snapshots": [
