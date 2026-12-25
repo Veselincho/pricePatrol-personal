@@ -15,14 +15,14 @@
       "lastKnownPriceKey": "50000.00|EUR",
       "lastKnownPriceAmount": 50000,
       "lastKnownCurrency": "EUR",
-      "lastKnownScreenshotUrl": "/data/screenshots/aecfb56e-20261225_154036.png",
-      "lastCheckedAt": "2026-12-25T15:40:36.603Z",
-      "lastChangedAt": "2026-12-25T15:40:36.603Z",
-      "lastStatus": "baseline",
+      "lastKnownScreenshotUrl": "/data/screenshots/aecfb56e-20261225_154213.png",
+      "lastCheckedAt": "2026-12-25T15:42:13.663Z",
+      "lastChangedAt": "2026-12-25T15:38:41.054Z",
+      "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": true,
       "createdAt": "2026-12-25T15:37:46.648Z",
-      "updatedAt": "2026-12-25T15:40:59.726Z"
+      "updatedAt": "2026-12-25T15:42:26.294Z"
     },
     {
       "id": "277dee46-a8a8-4c05-943d-4aed5f71a65a",
@@ -39,14 +39,14 @@
       "lastKnownPriceKey": "53000.00|EUR",
       "lastKnownPriceAmount": 53000,
       "lastKnownCurrency": "EUR",
-      "lastKnownScreenshotUrl": "/data/screenshots/277dee46-20261225_154013.png",
-      "lastCheckedAt": "2026-12-25T15:40:13.341Z",
-      "lastChangedAt": "2026-12-25T15:40:13.341Z",
+      "lastKnownScreenshotUrl": "/data/screenshots/277dee46-20261225_154226.png",
+      "lastCheckedAt": "2026-12-25T15:42:26.295Z",
+      "lastChangedAt": "2026-12-25T15:42:26.295Z",
       "lastStatus": "baseline",
       "baselineRequested": false,
       "screenshotOnEveryCheck": true,
       "createdAt": "2026-12-25T15:38:38.026Z",
-      "updatedAt": "2026-12-25T15:40:36.602Z"
+      "updatedAt": "2026-12-25T15:42:52.236Z"
     },
     {
       "id": "2d1c9058-8245-41bc-8fac-a5b5a7ae03a7",
@@ -59,18 +59,18 @@
       "currency": "EUR",
       "active": true,
       "checkIntervalMinutes": 5,
-      "lastKnownPriceText": "49800",
-      "lastKnownPriceKey": "49800|EUR",
+      "lastKnownPriceText": "49 800 € (1 245 €/m2)",
+      "lastKnownPriceKey": "49800.00|EUR",
       "lastKnownPriceAmount": 49800,
       "lastKnownCurrency": "EUR",
-      "lastKnownScreenshotUrl": null,
-      "lastCheckedAt": "2026-12-25T15:39:31.333Z",
-      "lastChangedAt": "2026-12-25T15:39:31.333Z",
-      "lastStatus": "manual",
-      "baselineRequested": true,
+      "lastKnownScreenshotUrl": "/data/screenshots/2d1c9058-20261225_154156.png",
+      "lastCheckedAt": "2026-12-25T15:41:56.055Z",
+      "lastChangedAt": "2026-12-25T15:41:56.055Z",
+      "lastStatus": "baseline",
+      "baselineRequested": false,
       "screenshotOnEveryCheck": false,
       "createdAt": "2026-12-25T15:39:31.333Z",
-      "updatedAt": "2026-12-25T15:39:31.333Z"
+      "updatedAt": "2026-12-25T15:42:13.662Z"
     }
   ],
   "snapshots": [
@@ -161,6 +161,96 @@
         "ip": "52.173.237.27",
         "isTor": false,
         "checkedAt": "2026-12-25T15:40:08.269Z",
+        "error": null
+      }
+    },
+    {
+      "id": "d4e78a1d-49ce-44a4-a5bb-2035702c843e",
+      "watchTargetId": "2d1c9058-8245-41bc-8fac-a5b5a7ae03a7",
+      "productUrl": "https://www.imot.bg/obiava-1a177445310801109-prodava-ednostaen-apartament-grad-vratsa-dabnika",
+      "hostname": "www.imot.bg",
+      "pageTitle": "Продава 1-СТАЕН в град Враца, Дъбника - 40 кв.м / 49 800 €, ИМОТИ ЦВЕТКОВ :: imot.bg Обява 801109",
+      "productName": "saniran 8/8 etaj orbita",
+      "selector": "div.Price",
+      "priceText": "49 800 € (1 245 €/m2)",
+      "selectedText": "49 800 € (1 245 €/m2)",
+      "currency": "EUR",
+      "price": {
+        "amount": 49800,
+        "currency": "EUR"
+      },
+      "capturedAt": "2026-12-25T15:41:56.055Z",
+      "viewport": null,
+      "screenshotUrl": "/data/screenshots/2d1c9058-20261225_154156.png",
+      "status": "baseline",
+      "errorMessage": null,
+      "changeType": "baseline",
+      "priceKey": "49800.00|EUR",
+      "network": {
+        "route": "direct",
+        "ip": "20.81.142.52",
+        "isTor": false,
+        "checkedAt": "2026-12-25T15:41:52.519Z",
+        "error": null
+      }
+    },
+    {
+      "id": "8347cf61-681d-4b6b-8fa2-94c78ee060a3",
+      "watchTargetId": "aecfb56e-1360-48e6-885c-c1124fdcf8d5",
+      "productUrl": "https://www.imot.bg/obiava-1a178583428593096-prodava-ednostaen-apartament-grad-vratsa-dabnika",
+      "hostname": "www.imot.bg",
+      "pageTitle": "Продава 1-СТАЕН в град Враца, Дъбника - 35 кв.м / 50 000 €, ЦВЕТИ М КОМЕРС :: imot.bg Обява 593096",
+      "productName": "tec tavan",
+      "selector": "div.Price",
+      "priceText": "50 000 € История на цената (1 429 €/m2)",
+      "selectedText": "50 000 € История на цената (1 429 €/m2)",
+      "currency": "EUR",
+      "price": {
+        "amount": 50000,
+        "currency": "EUR"
+      },
+      "capturedAt": "2026-12-25T15:42:13.663Z",
+      "viewport": null,
+      "screenshotUrl": "/data/screenshots/aecfb56e-20261225_154213.png",
+      "status": "unchanged",
+      "errorMessage": null,
+      "changeType": "unchanged",
+      "priceKey": "50000.00|EUR",
+      "network": {
+        "route": "direct",
+        "ip": "20.81.142.52",
+        "isTor": false,
+        "checkedAt": "2026-12-25T15:41:52.519Z",
+        "error": null
+      }
+    },
+    {
+      "id": "6b438c15-fab7-4da7-bdca-26bacc4629ea",
+      "watchTargetId": "277dee46-a8a8-4c05-943d-4aed5f71a65a",
+      "productUrl": "https://www.imot.bg/obiava-1a179312194157346-prodava-ednostaen-apartament-grad-vratsa-dabnika",
+      "hostname": "www.imot.bg",
+      "pageTitle": "Продава 1-СТАЕН в град Враца, Дъбника - 40 кв.м / 53 000 € :: imot.bg Обява 157346",
+      "productName": "tec 8/8 etaj",
+      "selector": "div.Price",
+      "priceText": "53 000 € История на цената (1 325 €/m2)",
+      "selectedText": "53 000 € История на цената (1 325 €/m2)",
+      "currency": "EUR",
+      "price": {
+        "amount": 53000,
+        "currency": "EUR"
+      },
+      "capturedAt": "2026-12-25T15:42:26.295Z",
+      "viewport": null,
+      "screenshotUrl": "/data/screenshots/277dee46-20261225_154226.png",
+      "status": "baseline",
+      "errorMessage": null,
+      "changeType": "baseline",
+      "priceKey": "53000.00|EUR",
+      "network": {
+        "route": "direct",
+        "ip": "20.81.142.52",
+        "isTor": false,
+        "checkedAt": "2026-12-25T15:41:52.519Z",
         "error": null
       }
     }
