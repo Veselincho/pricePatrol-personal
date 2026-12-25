@@ -11,18 +11,18 @@
       "currency": "EUR",
       "active": true,
       "checkIntervalMinutes": 5,
-      "lastKnownPriceText": "50000",
-      "lastKnownPriceKey": "50000|EUR",
+      "lastKnownPriceText": "50 000 € История на цената (1 429 €/m2)",
+      "lastKnownPriceKey": "50000.00|EUR",
       "lastKnownPriceAmount": 50000,
       "lastKnownCurrency": "EUR",
-      "lastKnownScreenshotUrl": null,
-      "lastCheckedAt": "2026-12-25T15:37:46.648Z",
-      "lastChangedAt": "2026-12-25T15:37:46.648Z",
-      "lastStatus": "manual",
-      "baselineRequested": true,
+      "lastKnownScreenshotUrl": "/data/screenshots/aecfb56e-20261225_153841.png",
+      "lastCheckedAt": "2026-12-25T15:38:41.054Z",
+      "lastChangedAt": "2026-12-25T15:38:41.054Z",
+      "lastStatus": "baseline",
+      "baselineRequested": false,
       "screenshotOnEveryCheck": true,
       "createdAt": "2026-12-25T15:37:46.648Z",
-      "updatedAt": "2026-12-25T15:37:46.648Z"
+      "updatedAt": "2026-12-25T15:39:06.586Z"
     },
     {
       "id": "277dee46-a8a8-4c05-943d-4aed5f71a65a",
@@ -49,5 +49,36 @@
       "updatedAt": "2026-12-25T15:38:38.026Z"
     }
   ],
-  "snapshots": []
+  "snapshots": [
+    {
+      "id": "bfe1d23a-771f-479d-8c79-968f1e99524d",
+      "watchTargetId": "aecfb56e-1360-48e6-885c-c1124fdcf8d5",
+      "productUrl": "https://www.imot.bg/obiava-1a178583428593096-prodava-ednostaen-apartament-grad-vratsa-dabnika",
+      "hostname": "www.imot.bg",
+      "pageTitle": "Продава 1-СТАЕН в град Враца, Дъбника - 35 кв.м / 50 000 €, ЦВЕТИ М КОМЕРС :: imot.bg Обява 593096",
+      "productName": "tec tavan",
+      "selector": "div.Price",
+      "priceText": "50 000 € История на цената (1 429 €/m2)",
+      "selectedText": "50 000 € История на цената (1 429 €/m2)",
+      "currency": "EUR",
+      "price": {
+        "amount": 50000,
+        "currency": "EUR"
+      },
+      "capturedAt": "2026-12-25T15:38:41.054Z",
+      "viewport": null,
+      "screenshotUrl": "/data/screenshots/aecfb56e-20261225_153841.png",
+      "status": "baseline",
+      "errorMessage": null,
+      "changeType": "baseline",
+      "priceKey": "50000.00|EUR",
+      "network": {
+        "route": "direct",
+        "ip": "134.33.103.193",
+        "isTor": false,
+        "checkedAt": "2026-12-25T15:38:36.296Z",
+        "error": null
+      }
+    }
+  ]
 }
