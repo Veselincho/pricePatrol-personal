@@ -1,0 +1,26 @@
+name: VPNGate spike (manual test)
+
+# Manual-only feasibility probe: can this runner open a VPNGate tunnel,
+# does the exit IP change, and how fast does ozone.bg answer through it?
+# No schedule, no data writes, no secrets involved.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vpngate-spike
+  cancel-in-progress: false
+
+jobs:
+  spike:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Test VPNGate tunnel on this runner
+        run: bash scripts/vpngate-spike.sh
