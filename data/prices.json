@@ -99,35 +99,6 @@
       "screenshotOnEveryCheck": true,
       "createdAt": "2026-12-26T15:36:23.357Z",
       "updatedAt": "2026-12-26T16:16:47.673Z"
-    },
-    {
-      "id": "fd29a26e-3dbc-4255-b26e-1408e69d7a06",
-      "productUrl": "https://bazar.bg/obiava-57419456/prodavam-bratlence",
-      "hostname": "bazar.bg",
-      "pageTitle": "prodavam bratlence в Bluetooth слушалки в гр. Габрово - ID57419456 | Bazar.bg",
-      "productName": "prodavam bratlence",
-      "selector": "test_non valid!",
-      "fallbackSelectors": [
-        "div.current-price",
-        "xpath=//div[contains(concat(' ', normalize-space(@class), ' '), ' current-price ')]",
-        "body > div:nth-of-type(1) > div > div:nth-of-type(5) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div > span > div > div"
-      ],
-      "currency": "EUR",
-      "active": true,
-      "checkIntervalMinutes": 5,
-      "lastKnownPriceText": "15,99 €",
-      "lastKnownPriceKey": "15.99|EUR",
-      "lastKnownPriceAmount": 15.99,
-      "lastKnownCurrency": "EUR",
-      "lastKnownScreenshotUrl": "/data/screenshots/fd29a26e-20261226_161033.png",
-      "lastCheckedAt": "2026-12-26T16:16:44.279Z",
-      "lastChangedAt": "2026-12-26T16:10:33.961Z",
-      "lastStatus": "error",
-      "baselineRequested": false,
-      "screenshotOnEveryCheck": true,
-      "createdAt": "2026-12-26T16:09:40.181Z",
-      "updatedAt": "2026-12-26T16:16:44.290Z",
-      "selectorBackup": "[itemprop=\"price\"] > div.price-value > div.current-price"
     }
   ],
   "snapshots": [
@@ -1203,36 +1174,6 @@
       }
     },
     {
-      "id": "208e0745-8517-4e91-9929-69ff9da78c22",
-      "watchTargetId": "fd29a26e-3dbc-4255-b26e-1408e69d7a06",
-      "productUrl": "https://bazar.bg/obiava-57419456/prodavam-bratlence",
-      "hostname": "bazar.bg",
-      "pageTitle": "prodavam bratlence в Bluetooth слушалки в гр. Габрово - ID57419456 | Bazar.bg",
-      "productName": "prodavam bratlence",
-      "selector": "[itemprop=\"price\"] > div.price-value > div.current-price",
-      "priceText": "15,99 €",
-      "selectedText": "15,99 €",
-      "currency": "EUR",
-      "price": {
-        "amount": 15.99,
-        "currency": "EUR"
-      },
-      "capturedAt": "2026-12-26T16:10:33.961Z",
-      "viewport": null,
-      "screenshotUrl": "/data/screenshots/fd29a26e-20261226_161033.png",
-      "status": "baseline",
-      "errorMessage": null,
-      "changeType": "baseline",
-      "priceKey": "15.99|EUR",
-      "network": {
-        "route": "direct",
-        "ip": "20.169.114.74",
-        "isTor": false,
-        "checkedAt": "2026-12-26T16:10:28.464Z",
-        "error": null
-      }
-    },
-    {
       "id": "ead0a6f7-f037-4b37-8fcc-c90f2410ddee",
       "watchTargetId": "277dee46-a8a8-4c05-943d-4aed5f71a65a",
       "productUrl": "https://www.imot.bg/obiava-1a179312194157346-prodava-ednostaen-apartament-grad-vratsa-dabnika",
@@ -1346,33 +1287,6 @@
         "ip": "20.169.114.74",
         "isTor": false,
         "checkedAt": "2026-12-26T16:10:28.464Z",
-        "error": null
-      }
-    },
-    {
-      "id": "7a8f6898-a4d4-4684-9a7d-72da16e4d181",
-      "watchTargetId": "fd29a26e-3dbc-4255-b26e-1408e69d7a06",
-      "productUrl": "https://bazar.bg/obiava-57419456/prodavam-bratlence",
-      "hostname": "bazar.bg",
-      "pageTitle": "prodavam bratlence в Bluetooth слушалки в гр. Габрово - ID57419456 | Bazar.bg",
-      "productName": "prodavam bratlence",
-      "selector": "test_non valid!",
-      "priceText": "",
-      "selectedText": "",
-      "currency": "EUR",
-      "price": null,
-      "capturedAt": "2026-12-26T16:16:44.279Z",
-      "viewport": null,
-      "screenshotUrl": null,
-      "status": "error",
-      "errorMessage": "Unmatched selector: !",
-      "changeType": "error",
-      "priceKey": null,
-      "network": {
-        "route": "direct",
-        "ip": "172.206.31.8",
-        "isTor": false,
-        "checkedAt": "2026-12-26T16:16:26.487Z",
         "error": null
       }
     },
