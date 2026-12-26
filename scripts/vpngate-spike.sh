@@ -48,8 +48,17 @@ for r in rows:
         continue
     seen_countries.add(r["country"])
     picked.append(r)
-    if len(picked) >= 4:
+    if len(picked) >= 8:
         break
+if len(picked) < 8:
+    picked_countries = {r["country"] for r in picked}
+    second = {}
+    for r in rows:
+        if r["country"] in picked_countries and second.get(r["country"], 0) < 1:
+            second[r["country"]] = 1
+            picked.append(r)
+            if len(picked) >= 8:
+                break
 import base64
 manifest = []
 for i, r in enumerate(picked):
@@ -95,7 +104,7 @@ for i in $(seq 0 $((CAND_COUNT - 1))); do
     --connect-retry-max 1 --daemon --log "$WORK/openvpn.log" >/dev/null 2>&1 || true
 
   COMPLETED=0
-  for _ in $(seq 1 15); do
+  for _ in $(seq 1 10); do
     if grep -q "Initialization Sequence Completed" "$WORK/openvpn.log" 2>/dev/null; then
       COMPLETED=1; break
     fi
@@ -105,7 +114,7 @@ for i in $(seq 0 $((CAND_COUNT - 1))); do
 
   if [ "$COMPLETED" != "1" ]; then
     echo "tunnel=FAIL"
-    grep -E "AUTH_FAILED|Connection reset|TIMEOUT|error" "$WORK/openvpn.log" 2>/dev/null | tail -n 2 || true
+    tail -n 12 "$WORK/openvpn.log" 2>/dev/null | sed 's/^/LOG| /' || true
     kill_tunnel
     continue
   fi
