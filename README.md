@@ -14,7 +14,8 @@ occasionally — code only, never data. See
 ## How it works
 
 1. You open a product page and click the price element with the extension
-   picker. You can confirm/edit the value, currency and product name, and
+   picker. You can confirm/edit the value, currency and product name
+   (required; a suggestion from the page is prefilled), and
    optionally paste a `page.locator('...')` selector copied from
    SelectorsHub (CSS stays plain, XPath is stored as `xpath=...`). The
    picker validates that an advanced selector matches exactly one element.

@@ -60,7 +60,7 @@
     box.style.display = "none";
   }
 
-  function toast(text, ok = true) {
+  function toast(text, ok = true, timeoutMs = 3500) {
     const t = document.createElement("div");
     t.textContent = text;
     Object.assign(t.style, {
@@ -72,12 +72,23 @@
       color: "#fff",
       padding: "10px 14px",
       font: "14px system-ui, sans-serif",
+      lineHeight: "1.4",
       borderRadius: "6px",
       maxWidth: "320px",
       boxShadow: "0 8px 24px rgba(0,0,0,.18)",
     });
     document.documentElement.append(t);
-    setTimeout(() => t.remove(), 3500);
+    if (timeoutMs > 0) t._pricePatrolTimer = setTimeout(() => t.remove(), timeoutMs);
+    return t;
+  }
+
+  function updateToast(el, text, ok = true, timeoutMs = 6000) {
+    if (!el || !el.isConnected) return toast(text, ok, timeoutMs);
+    clearTimeout(el._pricePatrolTimer);
+    el.textContent = text;
+    el.style.background = ok ? "#16a34a" : "#dc2626";
+    if (timeoutMs > 0) el._pricePatrolTimer = setTimeout(() => el.remove(), timeoutMs);
+    return el;
   }
 
   // ---------- CSS selector ----------
@@ -500,6 +511,20 @@
     return { ok: true, text, parsed };
   }
 
+  function suggestProductName() {
+    const clean = (value) => String(value ?? "").replace(/\s+/g, " ").trim();
+    const ogTitle = clean(document.querySelector('meta[property="og:title"], meta[name="twitter:title"]')?.getAttribute("content"));
+    if (ogTitle.length >= 3 && ogTitle.length <= 160) return ogTitle;
+    const headings = [...document.querySelectorAll("h1")]
+      .map((heading) => clean(heading.textContent))
+      .filter((text) => text.length >= 3 && text.length <= 160);
+    if (headings.length) return headings[0];
+    const titleText = clean(document.title);
+    if (!titleText) return "";
+    const segments = titleText.split(/\s*[|·]\s*/).filter(Boolean);
+    return (segments[0] || titleText).slice(0, 160);
+  }
+
   // ---------- Price parsing ----------
   // Supports "1 299,99 BGN", "1,299.99 €", "$49.90", "49,90"
   function parsePrice(text) {
@@ -603,6 +628,7 @@
     const parsed = rawText ? parsePrice(rawText) : null;
     const initialValue = rawText ? normalizeInputValue(rawText) : "";
     const initialCurrency = rawText ? (detectCurrency(parsed?.currency || rawText) || "") : "";
+    const suggestedName = previousDraft?.productName || suggestProductName();
 
     currentDraft = {
       element: resolvedEl,
@@ -610,10 +636,11 @@
       selectorCandidates: selectorInfo.candidates,
       selectedSelectorValue: chosenSelector,
       useFallbackSelectors: previousDraft?.useFallbackSelectors ?? true,
+      selectorExpanded: previousDraft?.selectorExpanded ?? false,
       selectedText: rawText,
       initialValue,
       initialCurrency,
-      productName: "",
+      productName: suggestedName,
       error: draftError,
     };
 
@@ -652,8 +679,8 @@
 
     const note = document.createElement("p");
     note.textContent = rawText
-      ? "Edit the value if needed, and add a product name. Currency is optional."
-      : "The element has no text. Enter a value and product name; currency is optional.";
+      ? "Edit the value if needed. Product name is required (a suggestion is prefilled). Currency is optional."
+      : "The element has no text. Enter a value and a product name (required); currency is optional.";
     Object.assign(note.style, { margin: "0 0 12px", color: "#4b5563", lineHeight: "1.4" });
 
     const error = document.createElement("div");
@@ -735,16 +762,100 @@
     });
     advancedWrap.append(advancedHint, advancedInput);
 
-    const selectorWrap = fieldWrap("Price selector — best match preselected");
-    const selectorHint = document.createElement("div");
-    selectorHint.textContent = "All suggestions point at the marked element. The others are stored as fallbacks. Pasting an advanced selector above overrides this choice.";
-    Object.assign(selectorHint.style, {
+    const selectorWrap = document.createElement("div");
+    selectorWrap.style.marginBottom = "10px";
+    const selectorHeader = document.createElement("div");
+    Object.assign(selectorHeader.style, {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      gap: "8px",
       marginBottom: "6px",
+    });
+    const selectorLabel = document.createElement("span");
+    selectorLabel.textContent = "Price selector";
+    Object.assign(selectorLabel.style, { fontSize: "12px", fontWeight: "600", color: "#374151" });
+    const selectorToggle = document.createElement("button");
+    selectorToggle.type = "button";
+    selectorToggle.textContent = "Advanced \u25BE";
+    selectorToggle.setAttribute("aria-expanded", "false");
+    selectorToggle.setAttribute("aria-controls", "pricepatrol-selector-details");
+    Object.assign(selectorToggle.style, {
+      border: "1px solid #d1d5db",
+      background: "#fff",
+      color: "#374151",
+      borderRadius: "999px",
+      padding: "4px 10px",
+      fontSize: "12px",
+      cursor: "pointer",
+      whiteSpace: "nowrap",
+    });
+    selectorHeader.append(selectorLabel, selectorToggle);
+    selectorWrap.append(selectorHeader);
+
+    const selectorSummary = document.createElement("div");
+    Object.assign(selectorSummary.style, {
+      display: "flex",
+      alignItems: "center",
+      gap: "8px",
+      background: "#f9fafb",
+      border: "1px solid #e5e7eb",
+      borderRadius: "8px",
+      padding: "8px 10px",
+    });
+    const selectorSummaryText = document.createElement("span");
+    selectorSummaryText.textContent = chosenSelector;
+    selectorSummaryText.title = chosenSelector;
+    Object.assign(selectorSummaryText.style, {
+      fontFamily: "ui-monospace, monospace",
+      fontSize: "12px",
+      color: "#1f2937",
+      whiteSpace: "nowrap",
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      flex: "1",
+      minWidth: "0",
+    });
+    const recommendedBadge = document.createElement("span");
+    recommendedBadge.textContent = "Recommended";
+    Object.assign(recommendedBadge.style, {
+      background: "#dcfce7",
+      color: "#166534",
+      fontSize: "11px",
+      fontWeight: "600",
+      padding: "2px 8px",
+      borderRadius: "999px",
+      whiteSpace: "nowrap",
+    });
+    const selectorScoreText = document.createElement("span");
+    Object.assign(selectorScoreText.style, { color: "#6b7280", fontSize: "12px", whiteSpace: "nowrap" });
+    selectorSummary.append(selectorSummaryText, recommendedBadge, selectorScoreText);
+    selectorWrap.append(selectorSummary);
+
+    const selectorDetails = document.createElement("div");
+    selectorDetails.id = "pricepatrol-selector-details";
+    selectorDetails.style.display = "none";
+    selectorWrap.append(selectorDetails);
+
+    function setSelectorExpanded(open) {
+      selectorDetails.style.display = open ? "block" : "none";
+      selectorToggle.setAttribute("aria-expanded", String(open));
+      selectorToggle.textContent = open ? "Advanced \u25B4" : "Advanced \u25BE";
+      currentDraft.selectorExpanded = open;
+    }
+    selectorToggle.addEventListener("click", () => {
+      setSelectorExpanded(selectorDetails.style.display === "none");
+    });
+
+    const selectorHint = document.createElement("div");
+    selectorHint.textContent = "All suggestions point at the marked element. Pick one or edit the selector below; the others are stored as fallbacks. Pasting an advanced selector above overrides this choice.";
+    Object.assign(selectorHint.style, {
+      margin: "8px 0 6px",
       color: "#6b7280",
       fontSize: "12px",
       lineHeight: "1.35",
     });
-    selectorWrap.append(selectorHint);
+    selectorDetails.append(selectorHint);
     const displayCandidates = selectorInfo.candidates.slice(0, 5);
     if (!displayCandidates.length) displayCandidates.push(selectorInfo.primary);
     for (const candidate of displayCandidates) {
@@ -770,12 +881,53 @@
       Object.assign(selectorText.style, { fontFamily: "ui-monospace, monospace", fontSize: "12px", wordBreak: "break-all" });
       const metaText = document.createElement("span");
       const notes = [...(candidate.reasons || []), ...(candidate.warnings || [])].filter(Boolean).join(" · ");
-      metaText.textContent = ` · ${candidate.score ?? "—"}/100${notes ? ` · ${notes}` : ""}`;
+      const recommendedNote = candidate.storageSelector === selectorInfo.primary.storageSelector ? " · recommended" : "";
+      metaText.textContent = ` · ${candidate.score ?? "—"}/100${recommendedNote}${notes ? ` · ${notes}` : ""}`;
       Object.assign(metaText.style, { color: "#6b7280" });
       textWrap.append(selectorText, metaText);
       row.append(radio, textWrap);
-      selectorWrap.append(row);
+      selectorDetails.append(row);
     }
+
+    const selectorEditWrap = fieldWrap("Selected selector (editable)");
+    const selectorEditInput = document.createElement("input");
+    selectorEditInput.type = "text";
+    selectorEditInput.id = "pricepatrol-editor-selector-text";
+    selectorEditInput.value = chosenSelector;
+    selectorEditInput.spellcheck = false;
+    Object.assign(selectorEditInput.style, {
+      width: "100%",
+      boxSizing: "border-box",
+      padding: "10px 12px",
+      border: "1px solid #d1d5db",
+      borderRadius: "8px",
+      fontSize: "12px",
+      fontFamily: "ui-monospace, monospace",
+    });
+    const selectorEditHint = document.createElement("div");
+    selectorEditHint.textContent = "CSS, xpath=... or page.locator('...') — must match exactly the marked element.";
+    Object.assign(selectorEditHint.style, { marginTop: "4px", color: "#6b7280", fontSize: "12px", lineHeight: "1.35" });
+    selectorEditWrap.append(selectorEditInput, selectorEditHint);
+    selectorDetails.append(selectorEditWrap);
+
+    function syncSelectorSummary() {
+      const value = selectorEditInput.value.trim() || chosenSelector;
+      selectorSummaryText.textContent = value;
+      selectorSummaryText.title = value;
+      const match = (selectorInfo.candidates || []).find((candidate) => candidate.storageSelector === value);
+      recommendedBadge.style.display = selectorInfo.primary.storageSelector === value ? "" : "none";
+      selectorScoreText.textContent = match ? `${match.score}/100` : "";
+    }
+    for (const radio of selectorDetails.querySelectorAll('input[name="pricepatrol-selector-candidate"]')) {
+      radio.addEventListener("change", () => {
+        selectorEditInput.value = radio.value;
+        syncSelectorSummary();
+      });
+    }
+    selectorEditInput.addEventListener("input", syncSelectorSummary);
+    syncSelectorSummary();
+    setSelectorExpanded(currentDraft.selectorExpanded === true);
+
     const selectorFallbackLabel = document.createElement("label");
     Object.assign(selectorFallbackLabel.style, {
       display: "flex",
@@ -795,7 +947,7 @@
     const selectorFallbackText = document.createElement("span");
     selectorFallbackText.textContent = "Use other suggestions as fallbacks if the main selector stops working";
     selectorFallbackLabel.append(selectorFallbackInput, selectorFallbackText);
-    selectorWrap.append(selectorFallbackLabel);
+    selectorDetails.append(selectorFallbackLabel);
 
     const currencyWrap = fieldWrap("Currency");
     const currencySelect = document.createElement("select");
@@ -821,9 +973,13 @@
     });
     currencyWrap.append(currencySelect);
 
-    const nameWrap = fieldWrap("Product name");
+    const nameWrap = fieldWrap("Product name *");
     const nameInput = document.createElement("input");
     nameInput.type = "text";
+    nameInput.required = true;
+    nameInput.setAttribute("aria-required", "true");
+    nameInput.autocomplete = "off";
+    nameInput.value = currentDraft.productName || "";
     nameInput.placeholder = "e.g. Samsung Galaxy S24";
     Object.assign(nameInput.style, {
       width: "100%",
@@ -904,11 +1060,19 @@
         return;
       }
 
+      if (!productName) {
+        error.textContent = "Enter a product name.";
+        error.style.display = "block";
+        nameInput.focus();
+        nameInput.select();
+        return;
+      }
 
       const advancedValue = advancedInput.value.trim();
       const useFallbacks = selectorFallbackInput.checked;
       let selector;
       let parsedLocator = null;
+      let editedSelectorValue = "";
       if (advancedValue) {
         try {
           parsedLocator = parseAdvancedLocator(advancedValue);
@@ -920,14 +1084,39 @@
         }
         selector = selectorToStorageValue(parsedLocator.selector, parsedLocator.kind);
       } else {
-        const checkedRadio = panel.querySelector('input[name="pricepatrol-selector-candidate"]:checked');
-        const chosen = checkedRadio?.value || currentDraft.selectedSelectorValue || currentDraft.selector;
-        const chosenIsXpath = isXPathSelector(chosen);
-        parsedLocator = {
-          selector: chosenIsXpath ? String(chosen).slice("xpath=".length) : chosen,
-          kind: chosenIsXpath ? "xpath" : "css",
-        };
-        selector = chosen;
+        editedSelectorValue = selectorEditInput.value.trim();
+        if (!editedSelectorValue) {
+          const checkedRadio = panel.querySelector('input[name="pricepatrol-selector-candidate"]:checked');
+          editedSelectorValue = checkedRadio?.value || currentDraft.selectedSelectorValue || currentDraft.selector || "";
+        }
+        if (!editedSelectorValue) {
+          error.textContent = "Enter a selector or pick a suggestion.";
+          error.style.display = "block";
+          setSelectorExpanded(true);
+          selectorEditInput.focus();
+          return;
+        }
+        if (editedSelectorValue.startsWith("page.locator(") || editedSelectorValue.startsWith("await ")) {
+          try {
+            parsedLocator = parseAdvancedLocator(editedSelectorValue);
+          } catch (parseError) {
+            error.textContent = parseError?.message || "Please enter a plain CSS selector, xpath=... value, or page.locator('...').";
+            error.style.display = "block";
+            setSelectorExpanded(true);
+            selectorEditInput.focus();
+            return;
+          }
+          selector = selectorToStorageValue(parsedLocator.selector, parsedLocator.kind);
+        } else if (isXPathSelector(editedSelectorValue)) {
+          parsedLocator = { selector: editedSelectorValue.slice("xpath=".length), kind: "xpath" };
+          selector = editedSelectorValue;
+        } else if (editedSelectorValue.startsWith("//") || editedSelectorValue.startsWith("(")) {
+          parsedLocator = { selector: editedSelectorValue, kind: "xpath" };
+          selector = selectorToStorageValue(parsedLocator.selector, parsedLocator.kind);
+        } else {
+          parsedLocator = { selector: editedSelectorValue, kind: "css" };
+          selector = editedSelectorValue;
+        }
       }
 
       const validation = selectorMatchesExactlyOne(parsedLocator.selector, parsedLocator.kind);
@@ -936,6 +1125,7 @@
         error.textContent = reason;
         error.style.display = "block";
         if (advancedValue) advancedInput.focus();
+        else if (editedSelectorValue) { setSelectorExpanded(true); selectorEditInput.focus(); }
         return;
       }
 
@@ -947,9 +1137,11 @@
         error.textContent = priceCheck.reason;
         error.style.display = "block";
         if (advancedValue) advancedInput.focus();
+        else if (editedSelectorValue) { setSelectorExpanded(true); selectorEditInput.focus(); }
         return;
       }
 
+      currentDraft.productName = productName;
       currentDraft.selectedSelectorValue = selector;
       currentDraft.useFallbackSelectors = useFallbacks;
       const fallbackSelectors = [];
@@ -998,6 +1190,7 @@
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       await new Promise((r) => setTimeout(r, 80));
 
+      const statusToast = toast("Saving to GitHub…", true, 0);
       let res;
       try {
         res = await api.runtime.sendMessage({ type: "PRICE_PICKED", payload });
@@ -1006,10 +1199,10 @@
       }
 
       if (res?.ok) {
-        toast(`Saved: ${value}`);
+        updateToast(statusToast, `Saved: ${productName} — ${value}${currency ? ` ${currency}` : ""}. Price check started; follow it in the popup.`, true, 6000);
       } else {
         const errorMessage = res?.error || "unknown";
-        toast("Error: " + errorMessage, false);
+        updateToast(statusToast, "Error: " + errorMessage, false, 5000);
         openEditor(currentDraft.element, errorMessage);
         const reopenedValue = document.querySelector("#pricepatrol-editor-value");
         if (reopenedValue) reopenedValue.value = value;
