@@ -4,11 +4,25 @@ import * as storage from "./storage.js";
 import { captureScreenshot, getNetworkInfo, loadPageHtml } from "./browser.js";
 import { buildPriceKey, normalizePriceText, toAmountObject, toIsoFileStamp } from "./price.js";
 
-function pickFirstText($, selectors) {
+function safeCheerioFind($, selector) {
+  try {
+    return $(selector);
+  } catch (error) {
+    console.warn(JSON.stringify({ type: "invalid-selector-skipped", selector, error: error?.message || String(error) }));
+    return null;
+  }
+}
+
+export function hasAnyMatch($, selector) {
+  return Boolean(safeCheerioFind($, selector)?.length);
+}
+
+export function pickFirstText($, selectors) {
   for (const selector of selectors) {
     if (!selector) continue;
-    const el = $(selector).first();
-    if (!el.length) continue;
+    const found = safeCheerioFind($, selector);
+    const el = found?.first();
+    if (!el?.length) continue;
     const text = normalizePriceText(el.text());
     if (text) return { text, selectorUsed: selector };
 
@@ -92,7 +106,7 @@ async function fetchTargetSnapshot(target) {
   const $ = cheerio.load(html);
   pageTitle = pageTitle || normalizePriceText($("title").text());
   bodyText = bodyText || normalizePriceText($("body").text()).slice(0, 500);
-  selectorMatched = selectorMatched || Boolean(target.selector && !isXPathSelector(target.selector) && $(target.selector).length);
+  selectorMatched = selectorMatched || Boolean(target.selector && !isXPathSelector(target.selector) && hasAnyMatch($, target.selector));
   const heading = normalizePriceText($("title, h1").text());
   if (/just a moment|access denied|attention required|verify (?:that )?you are human|security check|robot check|captcha|достъпът е отказан/i.test(heading)
     || $("#challenge-running, #cf-challenge-running, #challenge-form, form[action*='/cdn-cgi/challenge-platform/']").length

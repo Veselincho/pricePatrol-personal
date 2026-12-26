@@ -323,6 +323,26 @@ function parseSelectorInput(raw) {
   return text;
 }
 
+// Syntax-only check (this page has no DOM of the product site): reject
+// selectors no engine could parse before they are saved and poison a check.
+function validateSelectorSyntax(selector) {
+  const text = String(selector ?? "").trim();
+  if (!text) throw new Error("Paste a selector first.");
+  const isXpath = text.startsWith("xpath=");
+  const raw = isXpath ? text.slice("xpath=".length) : text;
+  if (!raw) throw new Error("Paste a selector first.");
+  try {
+    if (isXpath) {
+      document.evaluate(raw, document, null, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE, null);
+    } else {
+      document.querySelectorAll(raw);
+    }
+  } catch (error) {
+    throw new Error(`Invalid selector syntax: ${error?.message || String(error)}`);
+  }
+  return text;
+}
+
 function setSelectorStatus(message) {
   if (selectorStatusEl) selectorStatusEl.textContent = message || "";
 }
@@ -935,6 +955,7 @@ deleteProductEl?.addEventListener("click", async () => {
 
 async function applySelector(newSelector) {
   if (!currentProduct) return;
+  newSelector = validateSelectorSyntax(newSelector);
   setProductActionsBusy(true);
   setSelectorStatus("Saving selector…");
   try {
