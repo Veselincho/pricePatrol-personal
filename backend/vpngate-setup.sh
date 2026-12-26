@@ -166,7 +166,7 @@ start_tinyproxy() {
   chmod 666 "$WORK/tinyproxy.log" "$WORK/tinyproxy.pid" 2>/dev/null || true
   sudo ip netns exec "$NS_NAME" unshare -m sh -c \
     'mount --bind "$1" /etc/resolv.conf && exec tinyproxy -c "$2"' \
-    dummy "$WORK/resolv.conf" "$WORK/tinyproxy.conf" >/dev/null 2>&1 || return 1
+    dummy "$WORK/resolv.conf" "$WORK/tinyproxy.conf" >"$WORK/tinyproxy-start.log" 2>&1 || return 1
 }
 
 wait_tunnel() {
@@ -183,6 +183,7 @@ wait_tunnel() {
 dump_logs() {
   sudo tail -n 6 "$WORK/openvpn.log" 2>/dev/null | sed 's/^/[openvpn] /' || true
   sudo tail -n 6 "$WORK/tinyproxy.log" 2>/dev/null | sed 's/^/[tinyproxy] /' || true
+  sed 's/^/[tinyproxy-start] /' "$WORK/tinyproxy-start.log" 2>/dev/null || true
 }
 
 CAND_COUNT=$(python3 -c "import json;print(len(json.load(open('$WORK/manifest.json'))))")
