@@ -103,6 +103,35 @@
       "proxyMode": "auto",
       "createdAt": "2026-12-26T20:03:09.024Z",
       "updatedAt": "2026-12-26T21:45:08.428Z"
+    },
+    {
+      "id": "ec2a39ff-d3b1-4c1f-9f9c-49ada66a281c",
+      "productUrl": "https://www.emag.bg/skechers-mrezhesti-sportni-obuvki-chill-edge-sys-sintetika-cherven-cheren-39-5-118106-bbk-39-5/pd/DJ1M6TYBM/?ref=infinite_scroll_personalized_0_16&provider=rec&recid=rec_115_1593e09d6ea63046183674a658b4924ce4d9336cab7bfd0d84e1f4ae7f0481a4_1798321457&scenario_ID=115&meta_scenario_id=7",
+      "hostname": "www.emag.bg",
+      "pageTitle": "Skechers, Мрежести спортни обувки Chill Edge със синтетика, Червен, Черен, 39.5 - eMAG.bg",
+      "productName": "Skechers, Мрежести спортни обувки Chill Edge със синтетика, Червен, Черен, 39.5 - eMAG.bg",
+      "selector": "[data-test=\"main-price\"]",
+      "fallbackSelectors": [
+        "xpath=//p[@data-test='main-price']",
+        "div.d-flex.gap-2 > div.pricing-block > div.card-v2-new-price-container.d-inline-flex > p.product-new-price",
+        "#main-container > section:nth-of-type(4) > div > div:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(3) > div:nth-of-type(2) > form > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p"
+      ],
+      "currency": "EUR",
+      "active": true,
+      "checkIntervalMinutes": 5,
+      "lastKnownPriceText": "60.52",
+      "lastKnownPriceKey": "60.52|EUR",
+      "lastKnownPriceAmount": 60.52,
+      "lastKnownCurrency": "EUR",
+      "lastKnownScreenshotUrl": null,
+      "lastCheckedAt": "2026-12-26T21:53:08.815Z",
+      "lastChangedAt": "2026-12-26T21:53:08.815Z",
+      "lastStatus": "manual",
+      "baselineRequested": true,
+      "screenshotOnEveryCheck": false,
+      "proxyMode": "auto",
+      "createdAt": "2026-12-26T21:53:08.815Z",
+      "updatedAt": "2026-12-26T21:53:08.815Z"
     }
   ],
   "snapshots": [
