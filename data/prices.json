@@ -16,13 +16,13 @@
       "lastKnownPriceAmount": 50000,
       "lastKnownCurrency": "EUR",
       "lastKnownScreenshotUrl": "/data/screenshots/aecfb56e-20261225_163129.png",
-      "lastCheckedAt": "2026-12-26T05:38:49.912Z",
+      "lastCheckedAt": "2026-12-26T15:37:22.987Z",
       "lastChangedAt": "2026-12-25T15:38:41.054Z",
       "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": false,
       "createdAt": "2026-12-25T15:37:46.648Z",
-      "updatedAt": "2026-12-26T05:38:53.139Z"
+      "updatedAt": "2026-12-26T15:37:29.388Z"
     },
     {
       "id": "277dee46-a8a8-4c05-943d-4aed5f71a65a",
@@ -40,13 +40,13 @@
       "lastKnownPriceAmount": 53000,
       "lastKnownCurrency": "EUR",
       "lastKnownScreenshotUrl": "/data/screenshots/277dee46-20261225_163154.png",
-      "lastCheckedAt": "2026-12-26T05:38:45.330Z",
+      "lastCheckedAt": "2026-12-26T15:37:29.390Z",
       "lastChangedAt": "2026-12-25T15:42:26.295Z",
       "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": false,
       "createdAt": "2026-12-25T15:38:38.026Z",
-      "updatedAt": "2026-12-26T05:38:49.907Z"
+      "updatedAt": "2026-12-26T15:37:35.209Z"
     },
     {
       "id": "2d1c9058-8245-41bc-8fac-a5b5a7ae03a7",
@@ -64,13 +64,13 @@
       "lastKnownPriceAmount": 49800,
       "lastKnownCurrency": "EUR",
       "lastKnownScreenshotUrl": "/data/screenshots/2d1c9058-20261225_163117.png",
-      "lastCheckedAt": "2026-12-26T05:38:53.144Z",
+      "lastCheckedAt": "2026-12-26T15:37:20.064Z",
       "lastChangedAt": "2026-12-25T15:41:56.055Z",
       "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": false,
       "createdAt": "2026-12-25T15:39:31.333Z",
-      "updatedAt": "2026-12-26T05:38:56.571Z"
+      "updatedAt": "2026-12-26T15:37:22.978Z"
     },
     {
       "id": "c24b4d55-bf4b-4e28-b9e5-93e9e4b44193",
@@ -92,13 +92,13 @@
       "lastKnownPriceAmount": 15.99,
       "lastKnownCurrency": "EUR",
       "lastKnownScreenshotUrl": null,
-      "lastCheckedAt": "2026-12-26T15:36:23.357Z",
+      "lastCheckedAt": "2026-12-26T15:37:20.062Z",
       "lastChangedAt": "2026-12-26T15:36:23.357Z",
-      "lastStatus": "manual",
+      "lastStatus": "error",
       "baselineRequested": true,
       "screenshotOnEveryCheck": true,
       "createdAt": "2026-12-26T15:36:23.357Z",
-      "updatedAt": "2026-12-26T15:36:23.357Z"
+      "updatedAt": "2026-12-26T15:37:20.063Z"
     }
   ],
   "snapshots": [
@@ -819,6 +819,123 @@
         "ip": "20.120.223.192",
         "isTor": false,
         "checkedAt": "2026-12-26T05:38:32.573Z",
+        "error": null
+      }
+    },
+    {
+      "id": "73c2ee7d-761a-4a52-95ad-735446efed88",
+      "watchTargetId": "c24b4d55-bf4b-4e28-b9e5-93e9e4b44193",
+      "productUrl": "https://www.ozone.bg/product/gakb0001927n-1/",
+      "hostname": "www.ozone.bg",
+      "pageTitle": "Клавиатура A4Tech - Fstyler FBK23 AS, безжична, черна | Преоценен-Изгодна цена | Ozone.bg",
+      "productName": "test klaviatura ozone",
+      "selector": "[data-sku=\"GAKB0001927N$1\"] > div.price-box > p.special-price > span.price",
+      "priceText": "",
+      "selectedText": "",
+      "currency": "EUR",
+      "price": null,
+      "capturedAt": "2026-12-26T15:37:20.062Z",
+      "viewport": null,
+      "screenshotUrl": null,
+      "status": "error",
+      "errorMessage": "HTTP 403 when loading https://www.ozone.bg/product/gakb0001927n-1/",
+      "changeType": "error",
+      "priceKey": null,
+      "network": {
+        "route": "direct",
+        "ip": "74.249.21.70",
+        "isTor": false,
+        "checkedAt": "2026-12-26T15:37:03.796Z",
+        "error": null
+      }
+    },
+    {
+      "id": "682718fa-6739-4960-913d-b40db4312b3a",
+      "watchTargetId": "2d1c9058-8245-41bc-8fac-a5b5a7ae03a7",
+      "productUrl": "https://www.imot.bg/obiava-1a177445310801109-prodava-ednostaen-apartament-grad-vratsa-dabnika",
+      "hostname": "www.imot.bg",
+      "pageTitle": "Продава 1-СТАЕН в град Враца, Дъбника - 40 кв.м / 49 800 €, ИМОТИ ЦВЕТКОВ :: imot.bg Обява 801109",
+      "productName": "saniran 8/8 etaj orbita",
+      "selector": "div.Price",
+      "priceText": "49 800 € (1 245 €/m2)",
+      "selectedText": "49 800 € (1 245 €/m2)",
+      "currency": "EUR",
+      "price": {
+        "amount": 49800,
+        "currency": "EUR"
+      },
+      "capturedAt": "2026-12-26T15:37:20.064Z",
+      "viewport": null,
+      "screenshotUrl": null,
+      "status": "unchanged",
+      "errorMessage": null,
+      "changeType": "unchanged",
+      "priceKey": "49800.00|EUR",
+      "network": {
+        "route": "direct",
+        "ip": "74.249.21.70",
+        "isTor": false,
+        "checkedAt": "2026-12-26T15:37:03.796Z",
+        "error": null
+      }
+    },
+    {
+      "id": "7087504e-058d-4a0a-bd00-32d973f27621",
+      "watchTargetId": "aecfb56e-1360-48e6-885c-c1124fdcf8d5",
+      "productUrl": "https://www.imot.bg/obiava-1a178583428593096-prodava-ednostaen-apartament-grad-vratsa-dabnika",
+      "hostname": "www.imot.bg",
+      "pageTitle": "Продава 1-СТАЕН в град Враца, Дъбника - 35 кв.м / 50 000 €, ЦВЕТИ М КОМЕРС :: imot.bg Обява 593096",
+      "productName": "tec tavan",
+      "selector": "div.Price",
+      "priceText": "50 000 € История на цената (1 429 €/m2)",
+      "selectedText": "50 000 € История на цената (1 429 €/m2)",
+      "currency": "EUR",
+      "price": {
+        "amount": 50000,
+        "currency": "EUR"
+      },
+      "capturedAt": "2026-12-26T15:37:22.987Z",
+      "viewport": null,
+      "screenshotUrl": null,
+      "status": "unchanged",
+      "errorMessage": null,
+      "changeType": "unchanged",
+      "priceKey": "50000.00|EUR",
+      "network": {
+        "route": "direct",
+        "ip": "74.249.21.70",
+        "isTor": false,
+        "checkedAt": "2026-12-26T15:37:03.796Z",
+        "error": null
+      }
+    },
+    {
+      "id": "43f87310-40d0-496a-86ce-8ebd1bdd8599",
+      "watchTargetId": "277dee46-a8a8-4c05-943d-4aed5f71a65a",
+      "productUrl": "https://www.imot.bg/obiava-1a179312194157346-prodava-ednostaen-apartament-grad-vratsa-dabnika",
+      "hostname": "www.imot.bg",
+      "pageTitle": "Продава 1-СТАЕН в град Враца, Дъбника - 40 кв.м / 53 000 € :: imot.bg Обява 157346",
+      "productName": "tec 8/8 etaj",
+      "selector": "div.Price",
+      "priceText": "53 000 € История на цената (1 325 €/m2)",
+      "selectedText": "53 000 € История на цената (1 325 €/m2)",
+      "currency": "EUR",
+      "price": {
+        "amount": 53000,
+        "currency": "EUR"
+      },
+      "capturedAt": "2026-12-26T15:37:29.390Z",
+      "viewport": null,
+      "screenshotUrl": null,
+      "status": "unchanged",
+      "errorMessage": null,
+      "changeType": "unchanged",
+      "priceKey": "53000.00|EUR",
+      "network": {
+        "route": "direct",
+        "ip": "74.249.21.70",
+        "isTor": false,
+        "checkedAt": "2026-12-26T15:37:03.796Z",
         "error": null
       }
     }
