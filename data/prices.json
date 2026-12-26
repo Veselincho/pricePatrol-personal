@@ -74,6 +74,35 @@
       "proxyMode": "auto",
       "createdAt": "2026-12-25T15:39:31.333Z",
       "updatedAt": "2026-12-26T19:47:41.244Z"
+    },
+    {
+      "id": "d0ca1f13-9534-42bc-ab7e-26e55bc41644",
+      "productUrl": "https://www.ozone.bg/product/gakb0001927n-1/",
+      "hostname": "www.ozone.bg",
+      "pageTitle": "Клавиатура A4Tech - Fstyler FBK23 AS, безжична, черна | Преоценен-Изгодна цена | Ozone.bg",
+      "productName": "Клавиатура A4Tech - Fstyler FBK23 AS, безжична, черна",
+      "selector": "[data-sku=\"GAKB0001927N$1\"] > div.price-box > p.special-price > span.price",
+      "fallbackSelectors": [
+        "#product-price-1055950",
+        "xpath=//span[@id='product-price-1055950']",
+        "span#product-price-1055950.price"
+      ],
+      "currency": "EUR",
+      "active": true,
+      "checkIntervalMinutes": 5,
+      "lastKnownPriceText": "15.99",
+      "lastKnownPriceKey": "15.99|EUR",
+      "lastKnownPriceAmount": 15.99,
+      "lastKnownCurrency": "EUR",
+      "lastKnownScreenshotUrl": null,
+      "lastCheckedAt": "2026-12-26T20:03:09.024Z",
+      "lastChangedAt": "2026-12-26T20:03:09.024Z",
+      "lastStatus": "manual",
+      "baselineRequested": true,
+      "screenshotOnEveryCheck": false,
+      "proxyMode": "auto",
+      "createdAt": "2026-12-26T20:03:09.024Z",
+      "updatedAt": "2026-12-26T20:03:09.024Z"
     }
   ],
   "snapshots": [
