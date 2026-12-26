@@ -21,6 +21,7 @@
       "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": false,
+      "proxyMode": "auto",
       "createdAt": "2026-12-25T15:37:46.648Z",
       "updatedAt": "2026-12-26T16:16:59.221Z"
     },
@@ -45,6 +46,7 @@
       "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": false,
+      "proxyMode": "auto",
       "createdAt": "2026-12-25T15:38:38.026Z",
       "updatedAt": "2026-12-26T16:17:05.701Z"
     },
@@ -69,6 +71,7 @@
       "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": false,
+      "proxyMode": "auto",
       "createdAt": "2026-12-25T15:39:31.333Z",
       "updatedAt": "2026-12-26T16:16:53.685Z"
     },
@@ -97,8 +100,9 @@
       "lastStatus": "error",
       "baselineRequested": true,
       "screenshotOnEveryCheck": true,
+      "proxyMode": "always",
       "createdAt": "2026-12-26T15:36:23.357Z",
-      "updatedAt": "2026-12-26T16:16:47.673Z"
+      "updatedAt": "2026-12-26T17:12:31.458Z"
     }
   ],
   "snapshots": [
