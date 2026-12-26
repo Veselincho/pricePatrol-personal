@@ -108,10 +108,22 @@ that happens, route checks through a residential HTTP proxy instead:
    do the same in their own fork — secrets are per-repository and are
    never copied by forking or by updating the code.
 3. Optionally, per product, set the proxy mode in its dashboard
-   (Quick actions → Residential proxy): `Auto` (default: direct first,
+   (Quick actions → Proxy routing): `Auto` (default: direct first,
    proxy only if direct is blocked/unreachable), `Always` (proxy first,
    for sites that always block datacenter IPs), or `Never`. Saving
    `Always` starts a verification check immediately.
+
+The provider behind the proxy route is chosen once per repository via
+the non-secret Actions variable `PROXY_PROVIDER` (Settings → Secrets
+and variables → Variables): unset or `custom` uses the `PROXY_URL`
+secret above (default); `vpngate` creates a free volunteer VPN tunnel
+inside the Actions job (no account or secret needed — slower and less
+reliable, candidates are preflighted and may disappear between runs);
+`vpngate-then-custom` falls back to the secret when no VPNGate
+candidate passes preflight. The per-product mode decides *when* the
+proxy route is used in every case, so `Auto` spends paid/free proxy
+traffic only on blocked checks. Optionally set `VPNGATE_SMOKE_URL`
+to the homepage used for VPN candidate preflight.
 
 Security rules:
 
