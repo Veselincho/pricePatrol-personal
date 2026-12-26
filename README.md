@@ -93,6 +93,38 @@ credentials) to the repository.
 - Node 22, Camoufox browser (cached, with fetch retries), optional
   Playwright fallback, optional proxy via the `PROXY_URL` repository secret
   or Tor (`USE_TOR`, off by default)
+
+## Residential proxy (optional)
+
+Some sites block GitHub-hosted (Azure/datacenter) runners with `403`. If
+that happens, route checks through a residential HTTP proxy instead:
+
+1. Get a residential proxy from any provider (sticky session, HTTP,
+   country near the shop — e.g. Bulgaria for Bulgarian stores; a session
+   lifetime around 10 minutes is plenty for one check run).
+2. In **this repository's** GitHub settings (Settings → Secrets and
+   variables → Actions), add a secret named `PROXY_URL` with the value
+   `http://USER:PASS@HOST:PORT` from your provider. Fork/template users
+   do the same in their own fork — secrets are per-repository and are
+   never copied by forking or by updating the code.
+3. Optionally, per product, set the proxy mode in its dashboard
+   (Quick actions → Residential proxy): `Auto` (default: direct first,
+   proxy only if direct is blocked/unreachable), `Always` (proxy first,
+   for sites that always block datacenter IPs), or `Never`. Saving
+   `Always` starts a verification check immediately.
+
+Security rules:
+
+- Proxy credentials live **only** in the `PROXY_URL` Actions secret.
+  Never put them in extension settings, in `data/prices.json`, in code,
+  or in a committed file — git history keeps secrets forever.
+- Keep provider-downloaded proxy lists outside the repository (e.g. in
+  a password manager); the maintainer `.gitignore` covers the common
+  filenames, but treat any download as a secret regardless.
+- If a proxy credential is ever committed by mistake, rotate it at the
+  provider and update the secret — deleting the file is not enough.
+- Tor (`USE_TOR`) and `PROXY_URL` are mutually exclusive; Tor wins when
+  enabled. Leave Tor off when using a residential proxy.
 - Commits `data/` back with the bot identity; if the commit races an
   extension save, `backend/merge-prices-state.js` performs a semantic
   three-way merge of `prices.json` instead of failing

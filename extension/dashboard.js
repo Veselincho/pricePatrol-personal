@@ -1,4 +1,4 @@
-import { buildRawScreenshotUrl, deleteWatchTargetById, dispatchWorkflow, getProductDetailByUrl, getSettings, listLatestCheckRuns, setScreenshotOnEveryCheck, setWatchTargetSelector } from "./github.js";
+import { buildRawScreenshotUrl, deleteWatchTargetById, dispatchWorkflow, getProductDetailByUrl, getSettings, listLatestCheckRuns, setScreenshotOnEveryCheck, setWatchTargetProxyMode, setWatchTargetSelector } from "./github.js";
 
 const titleEl = document.getElementById("title");
 const subtitleEl = document.getElementById("subtitle");
@@ -8,6 +8,8 @@ const linksEl = document.getElementById("links");
 const networkLogEl = document.getElementById("network-log");
 const screenshotToggleEl = document.getElementById("screenshot-toggle");
 const screenshotStateEl = document.getElementById("screenshot-state");
+const proxyModeEl = document.getElementById("proxy-mode");
+const proxyStateEl = document.getElementById("proxy-state");
 const runCheckEl = document.getElementById("run-check");
 const deleteProductEl = document.getElementById("delete-product");
 const productActionStatusEl = document.getElementById("product-action-status");
@@ -284,6 +286,22 @@ function renderScreenshotToggle(target) {
   screenshotStateEl.textContent = enabled
     ? "A screenshot is captured on every check, even if the price is unchanged (uses more storage)."
     : "Screenshots only on first baseline or price change.";
+}
+
+function normalizeProxyMode(value) {
+  const mode = String(value ?? "").trim().toLowerCase();
+  return ["auto", "always", "never"].includes(mode) ? mode : "auto";
+}
+
+function renderProxyMode(target) {
+  if (!proxyModeEl || !proxyStateEl) return;
+  const mode = normalizeProxyMode(target?.proxyMode);
+  proxyModeEl.value = mode;
+  proxyStateEl.textContent = {
+    auto: "Direct first; the configured proxy is used only if the site blocks direct access or cannot be reached.",
+    always: "Every check uses the configured proxy first, falling back to direct only if the proxy itself is unreachable.",
+    never: "Proxy is never used for this product, even if one is configured for the repository.",
+  }[mode];
 }
 
 function parseSelectorInput(raw) {
@@ -759,6 +777,7 @@ async function main() {
     renderStats(currentProduct, records);
     renderLinks(currentProduct, settings);
     renderScreenshotToggle(currentProduct);
+    renderProxyMode(currentProduct);
     renderSelectorSetting(currentProduct);
     void resumeActiveCheck();
     networkLogEl.textContent = formatNetworkInfo(records.at(-1)?.network);
@@ -810,6 +829,47 @@ screenshotToggleEl?.addEventListener("click", async () => {
   }
 });
 
+proxyModeEl?.addEventListener("change", async () => {
+  if (!currentProduct || proxyModeEl.disabled) return;
+  const nextMode = normalizeProxyMode(proxyModeEl.value);
+  if (nextMode === normalizeProxyMode(currentProduct.proxyMode)) {
+    renderProxyMode(currentProduct);
+    return;
+  }
+  setProductActionsBusy(true);
+  try {
+    const saved = await setWatchTargetProxyMode(currentProduct.id, nextMode);
+    currentProduct = saved && typeof saved === "object"
+      ? { ...currentProduct, ...saved, proxyMode: nextMode }
+      : { ...currentProduct, proxyMode: nextMode };
+    renderProxyMode(currentProduct);
+    clearError();
+    if (nextMode === "always") {
+      let afterId = null;
+      try {
+        const runs = await listLatestCheckRuns(1);
+        afterId = runs[0]?.id ?? null;
+      } catch {
+        afterId = null;
+      }
+      try {
+        await dispatchWorkflow();
+        setProductActionStatus("Proxy mode saved (Always). A check was started — watch the status here.");
+        pollCheckRun({ afterId, startedAt: Date.now() });
+      } catch {
+        setProductActionStatus("Proxy mode saved (Always). It will apply from the next scheduled check.");
+      }
+    } else {
+      setProductActionStatus(`Proxy mode saved (${nextMode}). It applies from the next check.`);
+    }
+  } catch (error) {
+    renderProxyMode(currentProduct);
+    setError(error?.message || String(error));
+  } finally {
+    if (!checkPollTimer) setProductActionsBusy(false);
+  }
+});
+
 function setProductActionStatus(message) {
   if (productActionStatusEl) productActionStatusEl.textContent = message || "";
 }
@@ -825,7 +885,7 @@ function formatElapsed(ms) {
 }
 
 function setProductActionsBusy(busy) {
-  [runCheckEl, deleteProductEl, screenshotToggleEl, selectorSaveEl, selectorRestoreEl, selectorInputEl].forEach((el) => { if (el) el.disabled = busy; });
+  [runCheckEl, deleteProductEl, screenshotToggleEl, proxyModeEl, selectorSaveEl, selectorRestoreEl, selectorInputEl].forEach((el) => { if (el) el.disabled = busy; });
 }
 
 function stopCheckPolling() {

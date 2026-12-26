@@ -120,7 +120,9 @@ $secretPatterns = @(
     'gh[pousr]_[A-Za-z0-9]{20,}',
     'github_pat_[A-Za-z0-9_]{20,}',
     '-----BEGIN [A-Z ]*PRIVATE KEY-----',
-    '(?i)PROXY_URL\s*=\s*https?://[^/\s:@]+:[^/\s:@]+@'
+    '(?i)PROXY_URL\s*=\s*https?://[^/\s:@]+:[^/\s:@]+@',
+    '(?i)(socks5|https?)://[^/\s:@]+:[^/\s:@]+@',
+    'residential\.roundproxies\.com'
 )
 
 function Test-CodeTree {
