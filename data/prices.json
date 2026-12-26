@@ -106,7 +106,7 @@
       "hostname": "bazar.bg",
       "pageTitle": "prodavam bratlence в Bluetooth слушалки в гр. Габрово - ID57419456 | Bazar.bg",
       "productName": "prodavam bratlence",
-      "selector": "[itemprop=\"price\"] > div.price-value > div.current-price",
+      "selector": "test_non valid!",
       "fallbackSelectors": [
         "div.current-price",
         "xpath=//div[contains(concat(' ', normalize-space(@class), ' '), ' current-price ')]",
@@ -126,7 +126,8 @@
       "baselineRequested": false,
       "screenshotOnEveryCheck": true,
       "createdAt": "2026-12-26T16:09:40.181Z",
-      "updatedAt": "2026-12-26T16:10:52.123Z"
+      "updatedAt": "2026-12-26T16:15:38.509Z",
+      "selectorBackup": "[itemprop=\"price\"] > div.price-value > div.current-price"
     }
   ],
   "snapshots": [
