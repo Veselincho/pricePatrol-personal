@@ -99,34 +99,6 @@
       "screenshotOnEveryCheck": true,
       "createdAt": "2026-12-26T15:36:23.357Z",
       "updatedAt": "2026-12-26T15:47:00.744Z"
-    },
-    {
-      "id": "ec59ec2f-5b62-494b-9b55-203778daec5c",
-      "productUrl": "https://bazar.bg/obiava-57419456/prodavam-bratlence",
-      "hostname": "bazar.bg",
-      "pageTitle": "prodavam bratlence в Bluetooth слушалки в гр. Габрово - ID57419456 | Bazar.bg",
-      "productName": "",
-      "selector": "[itemprop=\"price\"] > div.price-value > div.current-price",
-      "fallbackSelectors": [
-        "div.current-price",
-        "xpath=//div[contains(concat(' ', normalize-space(@class), ' '), ' current-price ')]",
-        "body > div:nth-of-type(1) > div > div:nth-of-type(5) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div > span > div > div"
-      ],
-      "currency": "EUR",
-      "active": true,
-      "checkIntervalMinutes": 5,
-      "lastKnownPriceText": "15,99 €",
-      "lastKnownPriceKey": "15.99|EUR",
-      "lastKnownPriceAmount": 15.99,
-      "lastKnownCurrency": "EUR",
-      "lastKnownScreenshotUrl": "/data/screenshots/ec59ec2f-20261226_154638.png",
-      "lastCheckedAt": "2026-12-26T15:46:38.561Z",
-      "lastChangedAt": "2026-12-26T15:46:38.561Z",
-      "lastStatus": "baseline",
-      "baselineRequested": false,
-      "screenshotOnEveryCheck": true,
-      "createdAt": "2026-12-26T15:45:45.329Z",
-      "updatedAt": "2026-12-26T15:46:57.041Z"
     }
   ],
   "snapshots": [
@@ -1081,36 +1053,6 @@
         "ip": "172.190.118.231",
         "isTor": false,
         "checkedAt": "2026-12-26T15:42:12.383Z",
-        "error": null
-      }
-    },
-    {
-      "id": "06837360-2a12-40b9-8e0a-4a5e27c9f0cb",
-      "watchTargetId": "ec59ec2f-5b62-494b-9b55-203778daec5c",
-      "productUrl": "https://bazar.bg/obiava-57419456/prodavam-bratlence",
-      "hostname": "bazar.bg",
-      "pageTitle": "prodavam bratlence в Bluetooth слушалки в гр. Габрово - ID57419456 | Bazar.bg",
-      "productName": "",
-      "selector": "[itemprop=\"price\"] > div.price-value > div.current-price",
-      "priceText": "15,99 €",
-      "selectedText": "15,99 €",
-      "currency": "EUR",
-      "price": {
-        "amount": 15.99,
-        "currency": "EUR"
-      },
-      "capturedAt": "2026-12-26T15:46:38.561Z",
-      "viewport": null,
-      "screenshotUrl": "/data/screenshots/ec59ec2f-20261226_154638.png",
-      "status": "baseline",
-      "errorMessage": null,
-      "changeType": "baseline",
-      "priceKey": "15.99|EUR",
-      "network": {
-        "route": "direct",
-        "ip": "68.154.38.21",
-        "isTor": false,
-        "checkedAt": "2026-12-26T15:46:28.877Z",
         "error": null
       }
     },
