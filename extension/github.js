@@ -496,7 +496,9 @@ export async function saveWatchTargetFromPayload(payload) {
       pageTitle: payload.pageTitle ?? existing?.pageTitle ?? "",
       productName: payload.productName ?? existing?.productName ?? "",
       selector: payload.selector ?? existing?.selector ?? "",
-      fallbackSelectors: existing?.fallbackSelectors ?? [],
+      fallbackSelectors: Array.isArray(payload.fallbackSelectors)
+        ? payload.fallbackSelectors.filter((value) => typeof value === "string" && value.trim())
+        : existing?.fallbackSelectors ?? [],
       currency: payload.currency ?? existing?.currency ?? null,
       active: true,
       checkIntervalMinutes: existing?.checkIntervalMinutes ?? 5,
