@@ -99,6 +99,34 @@
       "screenshotOnEveryCheck": true,
       "createdAt": "2026-12-26T15:36:23.357Z",
       "updatedAt": "2026-12-26T15:42:33.741Z"
+    },
+    {
+      "id": "ec59ec2f-5b62-494b-9b55-203778daec5c",
+      "productUrl": "https://bazar.bg/obiava-57419456/prodavam-bratlence",
+      "hostname": "bazar.bg",
+      "pageTitle": "prodavam bratlence в Bluetooth слушалки в гр. Габрово - ID57419456 | Bazar.bg",
+      "productName": "",
+      "selector": "[itemprop=\"price\"] > div.price-value > div.current-price",
+      "fallbackSelectors": [
+        "div.current-price",
+        "xpath=//div[contains(concat(' ', normalize-space(@class), ' '), ' current-price ')]",
+        "body > div:nth-of-type(1) > div > div:nth-of-type(5) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div > span > div > div"
+      ],
+      "currency": "EUR",
+      "active": true,
+      "checkIntervalMinutes": 5,
+      "lastKnownPriceText": "15.99",
+      "lastKnownPriceKey": "15.99|EUR",
+      "lastKnownPriceAmount": 15.99,
+      "lastKnownCurrency": "EUR",
+      "lastKnownScreenshotUrl": null,
+      "lastCheckedAt": "2026-12-26T15:45:45.329Z",
+      "lastChangedAt": "2026-12-26T15:45:45.329Z",
+      "lastStatus": "manual",
+      "baselineRequested": true,
+      "screenshotOnEveryCheck": true,
+      "createdAt": "2026-12-26T15:45:45.329Z",
+      "updatedAt": "2026-12-26T15:45:45.329Z"
     }
   ],
   "snapshots": [
