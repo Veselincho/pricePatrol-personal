@@ -114,12 +114,18 @@ for i in $(seq 0 $((CAND_COUNT - 1))); do
 
   if [ "$COMPLETED" != "1" ]; then
     echo "tunnel=FAIL"
-    tail -n 12 "$WORK/openvpn.log" 2>/dev/null | sed 's/^/LOG| /' || true
     kill_tunnel
+    tail -n 12 "$WORK/openvpn.log" 2>/dev/null | sed 's/^/LOG| /' || true
     continue
   fi
 
   EXIT_IP=$(curl -s --max-time 10 https://api.ipify.org?format=json | sed -n 's/.*"ip":"\([^"]*\)".*/\1/p')
+  if [ -z "$EXIT_IP" ] || [ "$EXIT_IP" = "$BASELINE" ]; then
+    echo "tunnel=FAIL exit-unchanged=$EXIT_IP"
+    kill_tunnel
+    tail -n 12 "$WORK/openvpn.log" 2>/dev/null | sed 's/^/LOG| /' || true
+    continue
+  fi
   echo "tunnel=OK exit=$EXIT_IP baseline=$BASELINE"
   curl -s --max-time 10 "http://ip-api.com/json/$EXIT_IP?fields=status,countryCode,isp,as,mobile,proxy,hosting,query" || true
   echo
