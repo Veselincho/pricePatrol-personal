@@ -146,7 +146,7 @@ setup_ns() {
   sudo iptables -I FORWARD 1 -i "$HOST_IF" -o "$EGRESS_IF" -s 10.200.0.0/24 -j ACCEPT || return 1
   sudo iptables -I FORWARD 1 -i "$EGRESS_IF" -o "$HOST_IF" -d 10.200.0.0/24 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT || return 1
   sudo ip netns exec "$NS_NAME" ip route add default via "$HOST_IP" dev "$NS_IF" || return 1
-  BOOTSTRAP_EXIT=$(sudo ip netns exec "$NS_NAME" curl -s --max-time 8 https://api.ipify.org?format=json | sed -n 's/.*"ip":"\([^"]*\)".*/\1/p')
+  BOOTSTRAP_EXIT=$(sudo ip netns exec "$NS_NAME" curl -s --max-time 8 https://1.1.1.1/cdn-cgi/trace | sed -n 's/^ip=//p' | head -n 1)
   echo "[vpngate] bootstrap exit via namespace: ${BOOTSTRAP_EXIT:-FAIL} (baseline $BASELINE)"
 }
 
@@ -159,6 +159,11 @@ start_openvpn() {
 }
 
 start_tinyproxy() {
+  # tinyproxy drops to its own user; its log/pid files must be writable
+  # by that user inside the runner-owned work directory.
+  chmod 777 "$WORK" 2>/dev/null || true
+  touch "$WORK/tinyproxy.log" "$WORK/tinyproxy.pid" 2>/dev/null || true
+  chmod 666 "$WORK/tinyproxy.log" "$WORK/tinyproxy.pid" 2>/dev/null || true
   sudo ip netns exec "$NS_NAME" unshare -m sh -c \
     'mount --bind "$1" /etc/resolv.conf && exec tinyproxy -c "$2"' \
     dummy "$WORK/resolv.conf" "$WORK/tinyproxy.conf" >/dev/null 2>&1 || return 1
