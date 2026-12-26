@@ -74,35 +74,6 @@
       "proxyMode": "auto",
       "createdAt": "2026-12-25T15:39:31.333Z",
       "updatedAt": "2026-12-26T19:47:41.244Z"
-    },
-    {
-      "id": "c24b4d55-bf4b-4e28-b9e5-93e9e4b44193",
-      "productUrl": "https://www.ozone.bg/product/gakb0001927n-1/",
-      "hostname": "www.ozone.bg",
-      "pageTitle": "Клавиатура A4Tech - Fstyler FBK23 AS, безжична, черна | Преоценен-Изгодна цена | Ozone.bgowl-arrow-prev",
-      "productName": "test klaviatura ozone",
-      "selector": "[data-sku=\"GAKB0001927N$1\"] > div.price-box > p.special-price > span.price",
-      "fallbackSelectors": [
-        "#product-price-1055950",
-        "span#product-price-1055950.price",
-        "div.product-options > div.price-box > p.special-price > span.price"
-      ],
-      "currency": "EUR",
-      "active": true,
-      "checkIntervalMinutes": 5,
-      "lastKnownPriceText": "15,99 €",
-      "lastKnownPriceKey": "15.99|EUR",
-      "lastKnownPriceAmount": 15.99,
-      "lastKnownCurrency": "EUR",
-      "lastKnownScreenshotUrl": "/data/screenshots/c24b4d55-20261226_171939.png",
-      "lastCheckedAt": "2026-12-26T19:47:59.569Z",
-      "lastChangedAt": "2026-12-26T17:13:17.364Z",
-      "lastStatus": "unchanged",
-      "baselineRequested": false,
-      "screenshotOnEveryCheck": false,
-      "proxyMode": "auto",
-      "createdAt": "2026-12-26T15:36:23.357Z",
-      "updatedAt": "2026-12-26T19:48:12.464Z"
     }
   ],
   "snapshots": [
@@ -827,33 +798,6 @@
       }
     },
     {
-      "id": "73c2ee7d-761a-4a52-95ad-735446efed88",
-      "watchTargetId": "c24b4d55-bf4b-4e28-b9e5-93e9e4b44193",
-      "productUrl": "https://www.ozone.bg/product/gakb0001927n-1/",
-      "hostname": "www.ozone.bg",
-      "pageTitle": "Клавиатура A4Tech - Fstyler FBK23 AS, безжична, черна | Преоценен-Изгодна цена | Ozone.bg",
-      "productName": "test klaviatura ozone",
-      "selector": "[data-sku=\"GAKB0001927N$1\"] > div.price-box > p.special-price > span.price",
-      "priceText": "",
-      "selectedText": "",
-      "currency": "EUR",
-      "price": null,
-      "capturedAt": "2026-12-26T15:37:20.062Z",
-      "viewport": null,
-      "screenshotUrl": null,
-      "status": "error",
-      "errorMessage": "HTTP 403 when loading https://www.ozone.bg/product/gakb0001927n-1/",
-      "changeType": "error",
-      "priceKey": null,
-      "network": {
-        "route": "direct",
-        "ip": "74.249.21.70",
-        "isTor": false,
-        "checkedAt": "2026-12-26T15:37:03.796Z",
-        "error": null
-      }
-    },
-    {
       "id": "682718fa-6739-4960-913d-b40db4312b3a",
       "watchTargetId": "2d1c9058-8245-41bc-8fac-a5b5a7ae03a7",
       "productUrl": "https://www.imot.bg/obiava-1a177445310801109-prodava-ednostaen-apartament-grad-vratsa-dabnika",
@@ -1030,60 +974,6 @@
         "ip": "172.190.118.231",
         "isTor": false,
         "checkedAt": "2026-12-26T15:42:12.383Z",
-        "error": null
-      }
-    },
-    {
-      "id": "a8779276-35af-46ab-b4e7-95e889f669f6",
-      "watchTargetId": "c24b4d55-bf4b-4e28-b9e5-93e9e4b44193",
-      "productUrl": "https://www.ozone.bg/product/gakb0001927n-1/",
-      "hostname": "www.ozone.bg",
-      "pageTitle": "Клавиатура A4Tech - Fstyler FBK23 AS, безжична, черна | Преоценен-Изгодна цена | Ozone.bg",
-      "productName": "test klaviatura ozone",
-      "selector": "[data-sku=\"GAKB0001927N$1\"] > div.price-box > p.special-price > span.price",
-      "priceText": "",
-      "selectedText": "",
-      "currency": "EUR",
-      "price": null,
-      "capturedAt": "2026-12-26T15:42:33.740Z",
-      "viewport": null,
-      "screenshotUrl": null,
-      "status": "error",
-      "errorMessage": "HTTP 403 when loading https://www.ozone.bg/product/gakb0001927n-1/",
-      "changeType": "error",
-      "priceKey": null,
-      "network": {
-        "route": "direct",
-        "ip": "172.190.118.231",
-        "isTor": false,
-        "checkedAt": "2026-12-26T15:42:12.383Z",
-        "error": null
-      }
-    },
-    {
-      "id": "c50f8ca0-3d7d-4cee-8d0e-a98d57133cc7",
-      "watchTargetId": "c24b4d55-bf4b-4e28-b9e5-93e9e4b44193",
-      "productUrl": "https://www.ozone.bg/product/gakb0001927n-1/",
-      "hostname": "www.ozone.bg",
-      "pageTitle": "Клавиатура A4Tech - Fstyler FBK23 AS, безжична, черна | Преоценен-Изгодна цена | Ozone.bg",
-      "productName": "test klaviatura ozone",
-      "selector": "[data-sku=\"GAKB0001927N$1\"] > div.price-box > p.special-price > span.price",
-      "priceText": "",
-      "selectedText": "",
-      "currency": "EUR",
-      "price": null,
-      "capturedAt": "2026-12-26T15:47:00.494Z",
-      "viewport": null,
-      "screenshotUrl": null,
-      "status": "error",
-      "errorMessage": "HTTP 403 when loading https://www.ozone.bg/product/gakb0001927n-1/",
-      "changeType": "error",
-      "priceKey": null,
-      "network": {
-        "route": "direct",
-        "ip": "68.154.38.21",
-        "isTor": false,
-        "checkedAt": "2026-12-26T15:46:28.877Z",
         "error": null
       }
     },
@@ -1268,60 +1158,6 @@
       }
     },
     {
-      "id": "fb4f0ef2-2098-4c50-a4c1-710b6623ef8b",
-      "watchTargetId": "c24b4d55-bf4b-4e28-b9e5-93e9e4b44193",
-      "productUrl": "https://www.ozone.bg/product/gakb0001927n-1/",
-      "hostname": "www.ozone.bg",
-      "pageTitle": "Клавиатура A4Tech - Fstyler FBK23 AS, безжична, черна | Преоценен-Изгодна цена | Ozone.bg",
-      "productName": "test klaviatura ozone",
-      "selector": "[data-sku=\"GAKB0001927N$1\"] > div.price-box > p.special-price > span.price",
-      "priceText": "",
-      "selectedText": "",
-      "currency": "EUR",
-      "price": null,
-      "capturedAt": "2026-12-26T16:11:09.614Z",
-      "viewport": null,
-      "screenshotUrl": null,
-      "status": "error",
-      "errorMessage": "HTTP 403 when loading https://www.ozone.bg/product/gakb0001927n-1/",
-      "changeType": "error",
-      "priceKey": null,
-      "network": {
-        "route": "direct",
-        "ip": "20.169.114.74",
-        "isTor": false,
-        "checkedAt": "2026-12-26T16:10:28.464Z",
-        "error": null
-      }
-    },
-    {
-      "id": "2291a9dd-5511-434e-ab4e-18b958b9a6b4",
-      "watchTargetId": "c24b4d55-bf4b-4e28-b9e5-93e9e4b44193",
-      "productUrl": "https://www.ozone.bg/product/gakb0001927n-1/",
-      "hostname": "www.ozone.bg",
-      "pageTitle": "Клавиатура A4Tech - Fstyler FBK23 AS, безжична, черна | Преоценен-Изгодна цена | Ozone.bg",
-      "productName": "test klaviatura ozone",
-      "selector": "[data-sku=\"GAKB0001927N$1\"] > div.price-box > p.special-price > span.price",
-      "priceText": "",
-      "selectedText": "",
-      "currency": "EUR",
-      "price": null,
-      "capturedAt": "2026-12-26T16:16:47.667Z",
-      "viewport": null,
-      "screenshotUrl": null,
-      "status": "error",
-      "errorMessage": "HTTP 403 when loading https://www.ozone.bg/product/gakb0001927n-1/",
-      "changeType": "error",
-      "priceKey": null,
-      "network": {
-        "route": "direct",
-        "ip": "172.206.31.8",
-        "isTor": false,
-        "checkedAt": "2026-12-26T16:16:26.487Z",
-        "error": null
-      }
-    },
-    {
       "id": "65af3a87-3a09-4d61-a855-c6f9f50ad504",
       "watchTargetId": "2d1c9058-8245-41bc-8fac-a5b5a7ae03a7",
       "productUrl": "https://www.imot.bg/obiava-1a177445310801109-prodava-ednostaen-apartament-grad-vratsa-dabnika",
@@ -1408,36 +1244,6 @@
         "ip": "172.206.31.8",
         "isTor": false,
         "checkedAt": "2026-12-26T16:16:26.487Z",
-        "error": null
-      }
-    },
-    {
-      "id": "9d6ff296-27d9-4bd4-a969-7cd2d4835221",
-      "watchTargetId": "c24b4d55-bf4b-4e28-b9e5-93e9e4b44193",
-      "productUrl": "https://www.ozone.bg/product/gakb0001927n-1/",
-      "hostname": "www.ozone.bg",
-      "pageTitle": "Клавиатура A4Tech - Fstyler FBK23 AS, безжична, черна | Преоценен-Изгодна цена | Ozone.bgowl-arrow-prev",
-      "productName": "test klaviatura ozone",
-      "selector": "[data-sku=\"GAKB0001927N$1\"] > div.price-box > p.special-price > span.price",
-      "priceText": "15,99 €",
-      "selectedText": "15,99 €",
-      "currency": "EUR",
-      "price": {
-        "amount": 15.99,
-        "currency": "EUR"
-      },
-      "capturedAt": "2026-12-26T17:13:17.364Z",
-      "viewport": null,
-      "screenshotUrl": "/data/screenshots/c24b4d55-20261226_171317.png",
-      "status": "baseline",
-      "errorMessage": null,
-      "changeType": "baseline",
-      "priceKey": "15.99|EUR",
-      "network": {
-        "route": "proxy",
-        "ip": "46.10.148.252",
-        "isTor": false,
-        "checkedAt": "2026-12-26T17:13:49.310Z",
         "error": null
       }
     },
@@ -1532,36 +1338,6 @@
       }
     },
     {
-      "id": "1a63db8c-8a05-431f-9b43-935cb4694ec7",
-      "watchTargetId": "c24b4d55-bf4b-4e28-b9e5-93e9e4b44193",
-      "productUrl": "https://www.ozone.bg/product/gakb0001927n-1/",
-      "hostname": "www.ozone.bg",
-      "pageTitle": "Клавиатура A4Tech - Fstyler FBK23 AS, безжична, черна | Преоценен-Изгодна цена | Ozone.bgowl-arrow-prev",
-      "productName": "test klaviatura ozone",
-      "selector": "[data-sku=\"GAKB0001927N$1\"] > div.price-box > p.special-price > span.price",
-      "priceText": "15,99 €",
-      "selectedText": "15,99 €",
-      "currency": "EUR",
-      "price": {
-        "amount": 15.99,
-        "currency": "EUR"
-      },
-      "capturedAt": "2026-12-26T17:19:39.994Z",
-      "viewport": null,
-      "screenshotUrl": "/data/screenshots/c24b4d55-20261226_171939.png",
-      "status": "unchanged",
-      "errorMessage": null,
-      "changeType": "unchanged",
-      "priceKey": "15.99|EUR",
-      "network": {
-        "route": "proxy",
-        "ip": "46.10.148.252",
-        "isTor": false,
-        "checkedAt": "2026-12-26T17:20:06.437Z",
-        "error": null
-      }
-    },
-    {
       "id": "5bbb1d95-cecf-492a-9da6-003479fa7792",
       "watchTargetId": "2d1c9058-8245-41bc-8fac-a5b5a7ae03a7",
       "productUrl": "https://www.imot.bg/obiava-1a177445310801109-prodava-ednostaen-apartament-grad-vratsa-dabnika",
@@ -1648,36 +1424,6 @@
         "ip": "172.203.170.86",
         "isTor": false,
         "checkedAt": "2026-12-26T17:20:15.613Z",
-        "error": null
-      }
-    },
-    {
-      "id": "1096e31a-47ac-4c2e-87ec-f02de3181005",
-      "watchTargetId": "c24b4d55-bf4b-4e28-b9e5-93e9e4b44193",
-      "productUrl": "https://www.ozone.bg/product/gakb0001927n-1/",
-      "hostname": "www.ozone.bg",
-      "pageTitle": "Клавиатура A4Tech - Fstyler FBK23 AS, безжична, черна | Преоценен-Изгодна цена | Ozone.bgowl-arrow-prev",
-      "productName": "test klaviatura ozone",
-      "selector": "[data-sku=\"GAKB0001927N$1\"] > div.price-box > p.special-price > span.price",
-      "priceText": "15,99 €",
-      "selectedText": "15,99 €",
-      "currency": "EUR",
-      "price": {
-        "amount": 15.99,
-        "currency": "EUR"
-      },
-      "capturedAt": "2026-12-26T17:37:35.289Z",
-      "viewport": null,
-      "screenshotUrl": null,
-      "status": "unchanged",
-      "errorMessage": null,
-      "changeType": "unchanged",
-      "priceKey": "15.99|EUR",
-      "network": {
-        "route": "proxy",
-        "ip": "46.232.159.91",
-        "isTor": false,
-        "checkedAt": "2026-12-26T17:37:43.514Z",
         "error": null
       }
     },
@@ -1858,36 +1604,6 @@
         "ip": "20.175.12.212",
         "isTor": false,
         "checkedAt": "2026-12-26T19:47:40.432Z",
-        "error": null
-      }
-    },
-    {
-      "id": "67a63f84-9e1e-44ab-8c21-25db03717827",
-      "watchTargetId": "c24b4d55-bf4b-4e28-b9e5-93e9e4b44193",
-      "productUrl": "https://www.ozone.bg/product/gakb0001927n-1/",
-      "hostname": "www.ozone.bg",
-      "pageTitle": "Клавиатура A4Tech - Fstyler FBK23 AS, безжична, черна | Преоценен-Изгодна цена | Ozone.bgowl-arrow-prev",
-      "productName": "test klaviatura ozone",
-      "selector": "[data-sku=\"GAKB0001927N$1\"] > div.price-box > p.special-price > span.price",
-      "priceText": "15,99 €",
-      "selectedText": "15,99 €",
-      "currency": "EUR",
-      "price": {
-        "amount": 15.99,
-        "currency": "EUR"
-      },
-      "capturedAt": "2026-12-26T19:47:59.569Z",
-      "viewport": null,
-      "screenshotUrl": null,
-      "status": "unchanged",
-      "errorMessage": null,
-      "changeType": "unchanged",
-      "priceKey": "15.99|EUR",
-      "network": {
-        "route": "proxy",
-        "ip": "83.148.102.45",
-        "isTor": false,
-        "checkedAt": "2026-12-26T19:48:08.394Z",
         "error": null
       }
     }
