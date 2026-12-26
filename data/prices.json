@@ -16,14 +16,14 @@
       "lastKnownPriceAmount": 50000,
       "lastKnownCurrency": "EUR",
       "lastKnownScreenshotUrl": "/data/screenshots/aecfb56e-20261225_163129.png",
-      "lastCheckedAt": "2026-12-26T16:16:53.689Z",
+      "lastCheckedAt": "2026-12-26T17:13:59.400Z",
       "lastChangedAt": "2026-12-25T15:38:41.054Z",
       "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": false,
       "proxyMode": "auto",
       "createdAt": "2026-12-25T15:37:46.648Z",
-      "updatedAt": "2026-12-26T16:16:59.221Z"
+      "updatedAt": "2026-12-26T17:14:05.494Z"
     },
     {
       "id": "277dee46-a8a8-4c05-943d-4aed5f71a65a",
@@ -41,14 +41,14 @@
       "lastKnownPriceAmount": 53000,
       "lastKnownCurrency": "EUR",
       "lastKnownScreenshotUrl": "/data/screenshots/277dee46-20261225_163154.png",
-      "lastCheckedAt": "2026-12-26T16:16:59.224Z",
+      "lastCheckedAt": "2026-12-26T17:13:53.266Z",
       "lastChangedAt": "2026-12-25T15:42:26.295Z",
       "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": false,
       "proxyMode": "auto",
       "createdAt": "2026-12-25T15:38:38.026Z",
-      "updatedAt": "2026-12-26T16:17:05.701Z"
+      "updatedAt": "2026-12-26T17:13:59.398Z"
     },
     {
       "id": "2d1c9058-8245-41bc-8fac-a5b5a7ae03a7",
@@ -66,20 +66,20 @@
       "lastKnownPriceAmount": 49800,
       "lastKnownCurrency": "EUR",
       "lastKnownScreenshotUrl": "/data/screenshots/2d1c9058-20261225_163117.png",
-      "lastCheckedAt": "2026-12-26T16:16:47.676Z",
+      "lastCheckedAt": "2026-12-26T17:14:05.496Z",
       "lastChangedAt": "2026-12-25T15:41:56.055Z",
       "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": false,
       "proxyMode": "auto",
       "createdAt": "2026-12-25T15:39:31.333Z",
-      "updatedAt": "2026-12-26T16:16:53.685Z"
+      "updatedAt": "2026-12-26T17:14:11.173Z"
     },
     {
       "id": "c24b4d55-bf4b-4e28-b9e5-93e9e4b44193",
       "productUrl": "https://www.ozone.bg/product/gakb0001927n-1/",
       "hostname": "www.ozone.bg",
-      "pageTitle": "Клавиатура A4Tech - Fstyler FBK23 AS, безжична, черна | Преоценен-Изгодна цена | Ozone.bg",
+      "pageTitle": "Клавиатура A4Tech - Fstyler FBK23 AS, безжична, черна | Преоценен-Изгодна цена | Ozone.bgowl-arrow-prev",
       "productName": "test klaviatura ozone",
       "selector": "[data-sku=\"GAKB0001927N$1\"] > div.price-box > p.special-price > span.price",
       "fallbackSelectors": [
@@ -90,19 +90,19 @@
       "currency": "EUR",
       "active": true,
       "checkIntervalMinutes": 5,
-      "lastKnownPriceText": "15.99",
+      "lastKnownPriceText": "15,99 €",
       "lastKnownPriceKey": "15.99|EUR",
       "lastKnownPriceAmount": 15.99,
       "lastKnownCurrency": "EUR",
-      "lastKnownScreenshotUrl": null,
-      "lastCheckedAt": "2026-12-26T16:16:47.667Z",
-      "lastChangedAt": "2026-12-26T15:36:23.357Z",
-      "lastStatus": "error",
-      "baselineRequested": true,
+      "lastKnownScreenshotUrl": "/data/screenshots/c24b4d55-20261226_171317.png",
+      "lastCheckedAt": "2026-12-26T17:13:17.364Z",
+      "lastChangedAt": "2026-12-26T17:13:17.364Z",
+      "lastStatus": "baseline",
+      "baselineRequested": false,
       "screenshotOnEveryCheck": true,
       "proxyMode": "always",
       "createdAt": "2026-12-26T15:36:23.357Z",
-      "updatedAt": "2026-12-26T17:12:31.458Z"
+      "updatedAt": "2026-12-26T17:13:53.265Z"
     }
   ],
   "snapshots": [
@@ -1408,6 +1408,126 @@
         "ip": "172.206.31.8",
         "isTor": false,
         "checkedAt": "2026-12-26T16:16:26.487Z",
+        "error": null
+      }
+    },
+    {
+      "id": "9d6ff296-27d9-4bd4-a969-7cd2d4835221",
+      "watchTargetId": "c24b4d55-bf4b-4e28-b9e5-93e9e4b44193",
+      "productUrl": "https://www.ozone.bg/product/gakb0001927n-1/",
+      "hostname": "www.ozone.bg",
+      "pageTitle": "Клавиатура A4Tech - Fstyler FBK23 AS, безжична, черна | Преоценен-Изгодна цена | Ozone.bgowl-arrow-prev",
+      "productName": "test klaviatura ozone",
+      "selector": "[data-sku=\"GAKB0001927N$1\"] > div.price-box > p.special-price > span.price",
+      "priceText": "15,99 €",
+      "selectedText": "15,99 €",
+      "currency": "EUR",
+      "price": {
+        "amount": 15.99,
+        "currency": "EUR"
+      },
+      "capturedAt": "2026-12-26T17:13:17.364Z",
+      "viewport": null,
+      "screenshotUrl": "/data/screenshots/c24b4d55-20261226_171317.png",
+      "status": "baseline",
+      "errorMessage": null,
+      "changeType": "baseline",
+      "priceKey": "15.99|EUR",
+      "network": {
+        "route": "proxy",
+        "ip": "46.10.148.252",
+        "isTor": false,
+        "checkedAt": "2026-12-26T17:13:49.310Z",
+        "error": null
+      }
+    },
+    {
+      "id": "cb171094-ee83-43de-b384-afa5968fb726",
+      "watchTargetId": "277dee46-a8a8-4c05-943d-4aed5f71a65a",
+      "productUrl": "https://www.imot.bg/obiava-1a179312194157346-prodava-ednostaen-apartament-grad-vratsa-dabnika",
+      "hostname": "www.imot.bg",
+      "pageTitle": "Продава 1-СТАЕН в град Враца, Дъбника - 40 кв.м / 53 000 € :: imot.bg Обява 157346",
+      "productName": "tec 8/8 etaj",
+      "selector": "div.Price",
+      "priceText": "53 000 € История на цената (1 325 €/m2)",
+      "selectedText": "53 000 € История на цената (1 325 €/m2)",
+      "currency": "EUR",
+      "price": {
+        "amount": 53000,
+        "currency": "EUR"
+      },
+      "capturedAt": "2026-12-26T17:13:53.266Z",
+      "viewport": null,
+      "screenshotUrl": null,
+      "status": "unchanged",
+      "errorMessage": null,
+      "changeType": "unchanged",
+      "priceKey": "53000.00|EUR",
+      "network": {
+        "route": "direct",
+        "ip": "20.172.196.157",
+        "isTor": false,
+        "checkedAt": "2026-12-26T17:13:58.646Z",
+        "error": null
+      }
+    },
+    {
+      "id": "68fc443f-c3c5-4f20-8dc6-4657e0d04bea",
+      "watchTargetId": "aecfb56e-1360-48e6-885c-c1124fdcf8d5",
+      "productUrl": "https://www.imot.bg/obiava-1a178583428593096-prodava-ednostaen-apartament-grad-vratsa-dabnika",
+      "hostname": "www.imot.bg",
+      "pageTitle": "Продава 1-СТАЕН в град Враца, Дъбника - 35 кв.м / 50 000 €, ЦВЕТИ М КОМЕРС :: imot.bg Обява 593096",
+      "productName": "tec tavan",
+      "selector": "div.Price",
+      "priceText": "50 000 € История на цената (1 429 €/m2)",
+      "selectedText": "50 000 € История на цената (1 429 €/m2)",
+      "currency": "EUR",
+      "price": {
+        "amount": 50000,
+        "currency": "EUR"
+      },
+      "capturedAt": "2026-12-26T17:13:59.400Z",
+      "viewport": null,
+      "screenshotUrl": null,
+      "status": "unchanged",
+      "errorMessage": null,
+      "changeType": "unchanged",
+      "priceKey": "50000.00|EUR",
+      "network": {
+        "route": "direct",
+        "ip": "20.172.196.157",
+        "isTor": false,
+        "checkedAt": "2026-12-26T17:13:58.646Z",
+        "error": null
+      }
+    },
+    {
+      "id": "20b48bc3-28f3-42fc-a7e3-c4200ea0fc56",
+      "watchTargetId": "2d1c9058-8245-41bc-8fac-a5b5a7ae03a7",
+      "productUrl": "https://www.imot.bg/obiava-1a177445310801109-prodava-ednostaen-apartament-grad-vratsa-dabnika",
+      "hostname": "www.imot.bg",
+      "pageTitle": "Продава 1-СТАЕН в град Враца, Дъбника - 40 кв.м / 49 800 €, ИМОТИ ЦВЕТКОВ :: imot.bg Обява 801109",
+      "productName": "saniran 8/8 etaj orbita",
+      "selector": "div.Price",
+      "priceText": "49 800 € (1 245 €/m2)",
+      "selectedText": "49 800 € (1 245 €/m2)",
+      "currency": "EUR",
+      "price": {
+        "amount": 49800,
+        "currency": "EUR"
+      },
+      "capturedAt": "2026-12-26T17:14:05.496Z",
+      "viewport": null,
+      "screenshotUrl": null,
+      "status": "unchanged",
+      "errorMessage": null,
+      "changeType": "unchanged",
+      "priceKey": "49800.00|EUR",
+      "network": {
+        "route": "direct",
+        "ip": "20.172.196.157",
+        "isTor": false,
+        "checkedAt": "2026-12-26T17:13:58.646Z",
         "error": null
       }
     }
