@@ -100,9 +100,9 @@
       "lastStatus": "baseline",
       "baselineRequested": false,
       "screenshotOnEveryCheck": true,
-      "proxyMode": "always",
+      "proxyMode": "auto",
       "createdAt": "2026-12-26T15:36:23.357Z",
-      "updatedAt": "2026-12-26T17:13:53.265Z"
+      "updatedAt": "2026-12-26T17:18:05.544Z"
     }
   ],
   "snapshots": [
