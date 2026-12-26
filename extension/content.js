@@ -513,16 +513,23 @@
 
   function suggestProductName() {
     const clean = (value) => String(value ?? "").replace(/\s+/g, " ").trim();
-    const ogTitle = clean(document.querySelector('meta[property="og:title"], meta[name="twitter:title"]')?.getAttribute("content"));
+    const tidyCandidate = (value) => {
+      let text = clean(value);
+      const parts = text.split(/\s*\|\s*/).filter(Boolean);
+      if (parts.length > 1 && parts[parts.length - 1].length <= 32) parts.pop();
+      text = parts.join(" | ");
+      return text.replace(/[\s\-\u2013\u2014|·]+$/u, "").trim();
+    };
+    const ogTitle = tidyCandidate(document.querySelector('meta[property="og:title"], meta[name="twitter:title"]')?.getAttribute("content"));
     if (ogTitle.length >= 3 && ogTitle.length <= 160) return ogTitle;
     const headings = [...document.querySelectorAll("h1")]
-      .map((heading) => clean(heading.textContent))
+      .map((heading) => tidyCandidate(heading.textContent))
       .filter((text) => text.length >= 3 && text.length <= 160);
     if (headings.length) return headings[0];
     const titleText = clean(document.title);
     if (!titleText) return "";
     const segments = titleText.split(/\s*[|·]\s*/).filter(Boolean);
-    return (segments[0] || titleText).slice(0, 160);
+    return tidyCandidate(segments[0] || titleText).slice(0, 160);
   }
 
   // ---------- Price parsing ----------
@@ -777,20 +784,45 @@
     Object.assign(selectorLabel.style, { fontSize: "12px", fontWeight: "600", color: "#374151" });
     const selectorToggle = document.createElement("button");
     selectorToggle.type = "button";
-    selectorToggle.textContent = "Advanced \u25BE";
     selectorToggle.setAttribute("aria-expanded", "false");
     selectorToggle.setAttribute("aria-controls", "pricepatrol-selector-details");
     Object.assign(selectorToggle.style, {
-      border: "1px solid #d1d5db",
-      background: "#fff",
-      color: "#374151",
-      borderRadius: "999px",
-      padding: "4px 10px",
-      fontSize: "12px",
+      width: "100%",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      gap: "8px",
+      marginTop: "8px",
+      border: "1px solid #cbd5e1",
+      borderRadius: "8px",
+      padding: "9px 12px",
       cursor: "pointer",
-      whiteSpace: "nowrap",
+      textAlign: "left",
     });
-    selectorHeader.append(selectorLabel, selectorToggle);
+    // Host pages often restyle buttons aggressively; pin the essentials.
+    selectorToggle.style.setProperty("font-family", "system-ui, sans-serif", "important");
+    selectorToggle.style.setProperty("font-size", "13px", "important");
+    selectorToggle.style.setProperty("font-weight", "600", "important");
+    selectorToggle.style.setProperty("color", "#1f2937", "important");
+    selectorToggle.style.setProperty("background-color", "#f8fafc", "important");
+    const selectorToggleLabel = document.createElement("span");
+    selectorToggleLabel.textContent = "Advanced / Manual";
+    selectorToggleLabel.style.setProperty("color", "#1f2937", "important");
+    selectorToggleLabel.style.setProperty("font-size", "13px", "important");
+    const selectorToggleHint = document.createElement("span");
+    selectorToggleHint.textContent = "pick another suggestion or edit by hand";
+    selectorToggleHint.style.setProperty("color", "#6b7280", "important");
+    selectorToggleHint.style.setProperty("font-size", "12px", "important");
+    selectorToggleHint.style.setProperty("font-weight", "400", "important");
+    selectorToggleHint.style.marginLeft = "8px";
+    const selectorToggleText = document.createElement("span");
+    selectorToggleText.append(selectorToggleLabel, selectorToggleHint);
+    const selectorToggleChevron = document.createElement("span");
+    selectorToggleChevron.textContent = "\u25BE";
+    selectorToggleChevron.style.setProperty("color", "#374151", "important");
+    selectorToggleChevron.style.setProperty("font-size", "14px", "important");
+    selectorToggle.append(selectorToggleText, selectorToggleChevron);
+    selectorHeader.append(selectorLabel);
     selectorWrap.append(selectorHeader);
 
     const selectorSummary = document.createElement("div");
@@ -830,7 +862,18 @@
     const selectorScoreText = document.createElement("span");
     Object.assign(selectorScoreText.style, { color: "#6b7280", fontSize: "12px", whiteSpace: "nowrap" });
     selectorSummary.append(selectorSummaryText, recommendedBadge, selectorScoreText);
+    selectorSummary.style.cursor = "pointer";
     selectorWrap.append(selectorSummary);
+    selectorWrap.append(selectorToggle);
+    const selectorCaption = document.createElement("div");
+    selectorCaption.textContent = "The recommended selector above is used automatically — open Advanced / Manual only if you want a different one.";
+    Object.assign(selectorCaption.style, {
+      marginTop: "6px",
+      color: "#6b7280",
+      fontSize: "12px",
+      lineHeight: "1.35",
+    });
+    selectorWrap.append(selectorCaption);
 
     const selectorDetails = document.createElement("div");
     selectorDetails.id = "pricepatrol-selector-details";
@@ -840,12 +883,14 @@
     function setSelectorExpanded(open) {
       selectorDetails.style.display = open ? "block" : "none";
       selectorToggle.setAttribute("aria-expanded", String(open));
-      selectorToggle.textContent = open ? "Advanced \u25B4" : "Advanced \u25BE";
+      selectorToggleChevron.textContent = open ? "\u25B4" : "\u25BE";
       currentDraft.selectorExpanded = open;
     }
-    selectorToggle.addEventListener("click", () => {
+    function toggleSelectorExpanded() {
       setSelectorExpanded(selectorDetails.style.display === "none");
-    });
+    }
+    selectorToggle.addEventListener("click", toggleSelectorExpanded);
+    selectorSummary.addEventListener("click", toggleSelectorExpanded);
 
     const selectorHint = document.createElement("div");
     selectorHint.textContent = "All suggestions point at the marked element. Pick one or edit the selector below; the others are stored as fallbacks. Pasting an advanced selector above overrides this choice.";
@@ -971,6 +1016,10 @@
       fontSize: "14px",
       background: "#fff",
     });
+    currencySelect.style.setProperty("font-family", "system-ui, sans-serif", "important");
+    currencySelect.style.setProperty("font-size", "14px", "important");
+    currencySelect.style.setProperty("color", "#111827", "important");
+    currencySelect.style.setProperty("background-color", "#fff", "important");
     currencyWrap.append(currencySelect);
 
     const nameWrap = fieldWrap("Product name *");
@@ -980,6 +1029,7 @@
     nameInput.setAttribute("aria-required", "true");
     nameInput.autocomplete = "off";
     nameInput.value = currentDraft.productName || "";
+    nameInput.title = nameInput.value;
     nameInput.placeholder = "e.g. Samsung Galaxy S24";
     Object.assign(nameInput.style, {
       width: "100%",
