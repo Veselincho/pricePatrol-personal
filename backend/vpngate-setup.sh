@@ -115,6 +115,8 @@ cleanup_ns() {
   sudo pkill -x openvpn 2>/dev/null || true
   if [ -n "$EGRESS_IF" ]; then
     sudo iptables -t nat -D POSTROUTING -s 10.200.0.0/24 -o "$EGRESS_IF" -j MASQUERADE 2>/dev/null || true
+    sudo iptables -D FORWARD -i "$EGRESS_IF" -o "$HOST_IF" -d 10.200.0.0/24 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT 2>/dev/null || true
+    sudo iptables -D FORWARD -i "$HOST_IF" -o "$EGRESS_IF" -s 10.200.0.0/24 -j ACCEPT 2>/dev/null || true
   fi
   sudo ip link delete "$HOST_IF" 2>/dev/null || true
   sudo ip netns delete "$NS_NAME" 2>/dev/null || true
@@ -139,7 +141,13 @@ setup_ns() {
   [ -n "$EGRESS_IF" ] || return 1
   sudo sysctl -w net.ipv4.ip_forward=1 >/dev/null || return 1
   sudo iptables -t nat -A POSTROUTING -s 10.200.0.0/24 -o "$EGRESS_IF" -j MASQUERADE || return 1
+  # Hosted images commonly DROP forwarded packets via Docker/ufw chains;
+  # MASQUERADE alone is not enough without explicit FORWARD accepts.
+  sudo iptables -I FORWARD 1 -i "$HOST_IF" -o "$EGRESS_IF" -s 10.200.0.0/24 -j ACCEPT || return 1
+  sudo iptables -I FORWARD 1 -i "$EGRESS_IF" -o "$HOST_IF" -d 10.200.0.0/24 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT || return 1
   sudo ip netns exec "$NS_NAME" ip route add default via "$HOST_IP" dev "$NS_IF" || return 1
+  BOOTSTRAP_EXIT=$(sudo ip netns exec "$NS_NAME" curl -s --max-time 8 https://api.ipify.org?format=json | sed -n 's/.*"ip":"\([^"]*\)".*/\1/p')
+  echo "[vpngate] bootstrap exit via namespace: ${BOOTSTRAP_EXIT:-FAIL} (baseline $BASELINE)"
 }
 
 start_openvpn() {
