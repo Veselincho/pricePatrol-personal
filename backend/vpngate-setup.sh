@@ -108,9 +108,14 @@ LogFile "$WORK/tinyproxy.log"
 PidFile "$WORK/tinyproxy.pid"
 EOF
 
+EGRESS_IF=""
+
 cleanup_ns() {
   sudo pkill -x tinyproxy 2>/dev/null || true
   sudo pkill -x openvpn 2>/dev/null || true
+  if [ -n "$EGRESS_IF" ]; then
+    sudo iptables -t nat -D POSTROUTING -s 10.200.0.0/24 -o "$EGRESS_IF" -j MASQUERADE 2>/dev/null || true
+  fi
   sudo ip link delete "$HOST_IF" 2>/dev/null || true
   sudo ip netns delete "$NS_NAME" 2>/dev/null || true
 }
@@ -125,6 +130,16 @@ setup_ns() {
   sudo ip netns exec "$NS_NAME" ip addr add "$NS_IP/24" dev "$NS_IF" || return 1
   sudo ip netns exec "$NS_NAME" ip link set "$NS_IF" up || return 1
   sudo ip netns exec "$NS_NAME" ip link set lo up || return 1
+  # Bootstrap route: inside the namespace there is no path to the VPN
+  # server itself yet. Default via the host side of the veth pair, with
+  # host forwarding + MASQUERADE for this /24 only. OpenVPN's pushed
+  # redirect-gateway later installs more specific routes via tun0 for
+  # data traffic, while the connected veth /24 still reaches tinyproxy.
+  EGRESS_IF=$(ip route show default | sed -n 's/.*dev \([A-Za-z0-9._-]*\).*/\1/p' | head -n 1)
+  [ -n "$EGRESS_IF" ] || return 1
+  sudo sysctl -w net.ipv4.ip_forward=1 >/dev/null || return 1
+  sudo iptables -t nat -A POSTROUTING -s 10.200.0.0/24 -o "$EGRESS_IF" -j MASQUERADE || return 1
+  sudo ip netns exec "$NS_NAME" ip route add default via "$HOST_IP" dev "$NS_IF" || return 1
 }
 
 start_openvpn() {
