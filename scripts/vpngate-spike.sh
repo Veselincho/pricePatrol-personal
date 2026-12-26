@@ -105,7 +105,7 @@ for i in $(seq 0 $((CAND_COUNT - 1))); do
 
   COMPLETED=0
   for _ in $(seq 1 10); do
-    if grep -q "Initialization Sequence Completed" "$WORK/openvpn.log" 2>/dev/null; then
+    if sudo grep -q "Initialization Sequence Completed" "$WORK/openvpn.log" 2>/dev/null; then
       COMPLETED=1; break
     fi
     pgrep -x openvpn >/dev/null || break
@@ -115,7 +115,7 @@ for i in $(seq 0 $((CAND_COUNT - 1))); do
   if [ "$COMPLETED" != "1" ]; then
     echo "tunnel=FAIL"
     kill_tunnel
-    tail -n 12 "$WORK/openvpn.log" 2>/dev/null | sed 's/^/LOG| /' || true
+    sudo tail -n 12 "$WORK/openvpn.log" 2>/dev/null | sed 's/^/LOG| /' || true
     continue
   fi
 
@@ -123,7 +123,7 @@ for i in $(seq 0 $((CAND_COUNT - 1))); do
   if [ -z "$EXIT_IP" ] || [ "$EXIT_IP" = "$BASELINE" ]; then
     echo "tunnel=FAIL exit-unchanged=$EXIT_IP"
     kill_tunnel
-    tail -n 12 "$WORK/openvpn.log" 2>/dev/null | sed 's/^/LOG| /' || true
+    sudo tail -n 12 "$WORK/openvpn.log" 2>/dev/null | sed 's/^/LOG| /' || true
     continue
   fi
   echo "tunnel=OK exit=$EXIT_IP baseline=$BASELINE"
