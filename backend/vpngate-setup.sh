@@ -91,21 +91,22 @@ printf "vpn\nvpn\n" > "$WORK/auth.txt"
 chmod 600 "$WORK/auth.txt"
 printf "nameserver 1.1.1.1\nnameserver 8.8.8.8\n" > "$WORK/resolv.conf"
 
-cat > "$WORK/tinyproxy.conf" <<EOF
+# Ubuntu's tinyproxy AppArmor profile only allows the standard
+# package paths, so keep config/log/pid out of $WORK.
+sudo install -d -o tinyproxy -g tinyproxy -m 0755 /var/log/tinyproxy /var/run/tinyproxy
+sudo tee /etc/tinyproxy/vpngate.conf >/dev/null <<EOF
 User tinyproxy
 Group tinyproxy
 Port 3128
 Listen $NS_IP
 Timeout 60
 MaxClients 10
-MinSpareServers 2
-StartServers 5
 DisableViaHeader Yes
 ConnectPort 443
 ConnectPort 80
 LogLevel Info
-LogFile "$WORK/tinyproxy.log"
-PidFile "$WORK/tinyproxy.pid"
+LogFile "/var/log/tinyproxy/vpngate.log"
+PidFile "/var/run/tinyproxy/vpngate.pid"
 EOF
 
 EGRESS_IF=""
@@ -166,7 +167,7 @@ start_tinyproxy() {
   chmod 666 "$WORK/tinyproxy.log" "$WORK/tinyproxy.pid" 2>/dev/null || true
   sudo ip netns exec "$NS_NAME" unshare -m sh -c \
     'mount --bind "$1" /etc/resolv.conf && exec tinyproxy -c "$2"' \
-    dummy "$WORK/resolv.conf" "$WORK/tinyproxy.conf" >"$WORK/tinyproxy-start.log" 2>&1 || return 1
+    dummy "$WORK/resolv.conf" "/etc/tinyproxy/vpngate.conf" >"$WORK/tinyproxy-start.log" 2>&1 || return 1
 }
 
 wait_tunnel() {
@@ -182,7 +183,7 @@ wait_tunnel() {
 
 dump_logs() {
   sudo tail -n 6 "$WORK/openvpn.log" 2>/dev/null | sed 's/^/[openvpn] /' || true
-  sudo tail -n 6 "$WORK/tinyproxy.log" 2>/dev/null | sed 's/^/[tinyproxy] /' || true
+  sudo tail -n 6 /var/log/tinyproxy/vpngate.log 2>/dev/null | sed 's/^/[tinyproxy] /' || true
   sed 's/^/[tinyproxy-start] /' "$WORK/tinyproxy-start.log" 2>/dev/null || true
 }
 
