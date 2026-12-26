@@ -99,10 +99,10 @@
       "lastChangedAt": "2026-12-26T17:13:17.364Z",
       "lastStatus": "unchanged",
       "baselineRequested": false,
-      "screenshotOnEveryCheck": true,
+      "screenshotOnEveryCheck": false,
       "proxyMode": "auto",
       "createdAt": "2026-12-26T15:36:23.357Z",
-      "updatedAt": "2026-12-26T17:20:10.373Z"
+      "updatedAt": "2026-12-26T17:24:00.481Z"
     }
   ],
   "snapshots": [
