@@ -17,7 +17,8 @@ occasionally — code only, never data. See
    picker. You can confirm/edit the value, currency and product name
    (required; a suggestion from the page is prefilled), and
    optionally paste a `page.locator('...')` selector copied from
-   SelectorsHub (CSS stays plain, XPath is stored as `xpath=...`). The
+   SelectorsHub (inside the editor's Advanced / Manual section; CSS
+   stays plain, XPath is stored as `xpath=...`). The
    picker validates that an advanced selector matches exactly one element.
    The picker also generates several ranked selector candidates for the
    marked element (stable attributes, semantic classes, anchored paths,

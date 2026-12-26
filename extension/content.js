@@ -746,9 +746,9 @@
     });
     valueWrap.append(valueInput);
 
-    const advancedWrap = fieldWrap("Advanced: paste selector (optional)");
+    const advancedWrap = fieldWrap("Paste your own selector (optional)");
     const advancedHint = document.createElement("div");
-    advancedHint.textContent = "Paste page.locator('...') copied from SelectorsHub. CSS stays plain; XPath is stored as xpath=...";
+    advancedHint.textContent = "Paste page.locator('...') copied from SelectorsHub. CSS stays plain; XPath is stored as xpath=... A pasted selector overrides the suggestion and any manual edit below.";
     Object.assign(advancedHint.style, {
       marginBottom: "6px",
       color: "#6b7280",
@@ -810,7 +810,7 @@
     selectorToggleLabel.style.setProperty("color", "#1f2937", "important");
     selectorToggleLabel.style.setProperty("font-size", "13px", "important");
     const selectorToggleHint = document.createElement("span");
-    selectorToggleHint.textContent = "pick another suggestion or edit by hand";
+    selectorToggleHint.textContent = "paste, pick a suggestion, or edit";
     selectorToggleHint.style.setProperty("color", "#6b7280", "important");
     selectorToggleHint.style.setProperty("font-size", "12px", "important");
     selectorToggleHint.style.setProperty("font-weight", "400", "important");
@@ -893,14 +893,14 @@
     selectorSummary.addEventListener("click", toggleSelectorExpanded);
 
     const selectorHint = document.createElement("div");
-    selectorHint.textContent = "All suggestions point at the marked element. Pick one or edit the selector below; the others are stored as fallbacks. Pasting an advanced selector above overrides this choice.";
+    selectorHint.textContent = "All suggestions point at the marked element. Pick one or edit the selector below; the others are stored as fallbacks.";
     Object.assign(selectorHint.style, {
       margin: "8px 0 6px",
       color: "#6b7280",
       fontSize: "12px",
       lineHeight: "1.35",
     });
-    selectorDetails.append(selectorHint);
+    selectorDetails.append(selectorHint, advancedWrap);
     const displayCandidates = selectorInfo.candidates.slice(0, 5);
     if (!displayCandidates.length) displayCandidates.push(selectorInfo.primary);
     for (const candidate of displayCandidates) {
@@ -1129,6 +1129,7 @@
         } catch (parseError) {
           error.textContent = parseError?.message || "Please paste a plain page.locator(...) value with a CSS or XPath selector.";
           error.style.display = "block";
+          setSelectorExpanded(true);
           advancedInput.focus();
           return;
         }
@@ -1174,7 +1175,7 @@
         const reason = validation.reason || `Expected exactly 1 matching element, found ${validation.count ?? 0}.`;
         error.textContent = reason;
         error.style.display = "block";
-        if (advancedValue) advancedInput.focus();
+        if (advancedValue) { setSelectorExpanded(true); advancedInput.focus(); }
         else if (editedSelectorValue) { setSelectorExpanded(true); selectorEditInput.focus(); }
         return;
       }
@@ -1186,7 +1187,7 @@
       if (!priceCheck.ok) {
         error.textContent = priceCheck.reason;
         error.style.display = "block";
-        if (advancedValue) advancedInput.focus();
+        if (advancedValue) { setSelectorExpanded(true); advancedInput.focus(); }
         else if (editedSelectorValue) { setSelectorExpanded(true); selectorEditInput.focus(); }
         return;
       }
@@ -1262,6 +1263,10 @@
         if (reopenedCurrency) reopenedCurrency.value = currency;
         const reopenedAdvanced = document.querySelector("#pricepatrol-editor-advanced-selector");
         if (reopenedAdvanced) reopenedAdvanced.value = advancedValue;
+        if (advancedValue) {
+          const reopenedToggle = document.querySelector('[aria-controls="pricepatrol-selector-details"]');
+          if (reopenedToggle && reopenedToggle.getAttribute("aria-expanded") !== "true") reopenedToggle.click();
+        }
         const reopenedScreenshot = document.querySelector("#pricepatrol-editor-screenshot-always");
         if (reopenedScreenshot) reopenedScreenshot.checked = screenshotInput.checked;
       }
@@ -1285,7 +1290,7 @@
     });
 
     actions.append(cancelBtn, saveBtn);
-    panel.append(title, note, error, preview, valueWrap, currencyWrap, nameWrap, screenshotWrap, advancedWrap, selectorWrap, actions);
+    panel.append(title, note, error, preview, valueWrap, currencyWrap, nameWrap, screenshotWrap, selectorWrap, actions);
     editor.append(panel);
     document.documentElement.append(editor);
     valueInput.focus();
