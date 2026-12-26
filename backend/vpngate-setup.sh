@@ -229,7 +229,7 @@ for i in $(seq 0 $((TRIES - 1))); do
   SMOKE_TIME=$(echo "$SMOKE" | cut -d: -f2)
   log "smoke $SMOKE_URL -> code=$SMOKE_CODE time=${SMOKE_TIME}s"
 
-  if [ "$SMOKE_CODE" = "200" ] && awk "BEGIN{exit !($SMOKE_TIME <= 10)}" 2>/dev/null; then
+  if [ "$SMOKE_CODE" = "200" ] && awk "BEGIN{exit !($SMOKE_TIME <= 15)}" 2>/dev/null; then
     log "ready proxy=http://$NS_IP:3128 exit=$EXIT_IP"
     if [ -n "${GITHUB_OUTPUT:-}" ]; then
       echo "proxy_url=http://$NS_IP:3128" >> "$GITHUB_OUTPUT"
