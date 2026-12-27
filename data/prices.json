@@ -16,14 +16,14 @@
       "lastKnownPriceAmount": 50000,
       "lastKnownCurrency": "EUR",
       "lastKnownScreenshotUrl": "/data/screenshots/aecfb56e-20261225_163129.png",
-      "lastCheckedAt": "2026-12-27T09:31:31.059Z",
+      "lastCheckedAt": "2026-12-27T09:39:32.965Z",
       "lastChangedAt": "2026-12-25T15:38:41.054Z",
       "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": false,
       "proxyMode": "auto",
       "createdAt": "2026-12-25T15:37:46.648Z",
-      "updatedAt": "2026-12-27T09:31:39.325Z"
+      "updatedAt": "2026-12-27T09:39:37.675Z"
     },
     {
       "id": "277dee46-a8a8-4c05-943d-4aed5f71a65a",
@@ -41,14 +41,14 @@
       "lastKnownPriceAmount": 53000,
       "lastKnownCurrency": "EUR",
       "lastKnownScreenshotUrl": "/data/screenshots/277dee46-20261225_163154.png",
-      "lastCheckedAt": "2026-12-27T09:31:23.652Z",
+      "lastCheckedAt": "2026-12-27T09:39:37.678Z",
       "lastChangedAt": "2026-12-25T15:42:26.295Z",
       "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": false,
       "proxyMode": "auto",
       "createdAt": "2026-12-25T15:38:38.026Z",
-      "updatedAt": "2026-12-27T09:31:31.057Z"
+      "updatedAt": "2026-12-27T09:39:42.951Z"
     },
     {
       "id": "2d1c9058-8245-41bc-8fac-a5b5a7ae03a7",
@@ -66,14 +66,14 @@
       "lastKnownPriceAmount": 49800,
       "lastKnownCurrency": "EUR",
       "lastKnownScreenshotUrl": "/data/screenshots/2d1c9058-20261225_163117.png",
-      "lastCheckedAt": "2026-12-27T09:31:39.329Z",
+      "lastCheckedAt": "2026-12-27T09:39:25.981Z",
       "lastChangedAt": "2026-12-25T15:41:56.055Z",
       "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": false,
       "proxyMode": "auto",
       "createdAt": "2026-12-25T15:39:31.333Z",
-      "updatedAt": "2026-12-27T09:31:45.268Z"
+      "updatedAt": "2026-12-27T09:39:32.962Z"
     },
     {
       "id": "d0ca1f13-9534-42bc-ab7e-26e55bc41644",
@@ -95,14 +95,14 @@
       "lastKnownPriceAmount": 15.99,
       "lastKnownCurrency": "EUR",
       "lastKnownScreenshotUrl": "/data/screenshots/d0ca1f13-20261226_200401.png",
-      "lastCheckedAt": "2026-12-27T09:31:13.496Z",
+      "lastCheckedAt": "2026-12-27T09:39:45.843Z",
       "lastChangedAt": "2026-12-26T20:04:01.048Z",
       "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": false,
       "proxyMode": "auto",
       "createdAt": "2026-12-26T20:03:09.024Z",
-      "updatedAt": "2026-12-27T09:31:23.650Z"
+      "updatedAt": "2026-12-27T09:39:57.071Z"
     },
     {
       "id": "ec2a39ff-d3b1-4c1f-9f9c-49ada66a281c",
@@ -124,14 +124,14 @@
       "lastKnownPriceAmount": 60.52,
       "lastKnownCurrency": "EUR",
       "lastKnownScreenshotUrl": "/data/screenshots/ec2a39ff-20261226_215506.png",
-      "lastCheckedAt": "2026-12-27T09:32:49.911Z",
+      "lastCheckedAt": "2026-12-27T09:39:11.576Z",
       "lastChangedAt": "2026-12-26T21:55:06.705Z",
-      "lastStatus": "error",
+      "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": false,
       "proxyMode": "auto",
       "createdAt": "2026-12-26T21:53:08.815Z",
-      "updatedAt": "2026-12-27T09:32:49.913Z"
+      "updatedAt": "2026-12-27T09:39:25.979Z"
     }
   ],
   "snapshots": [
@@ -5747,6 +5747,203 @@
           "country": "United States",
           "isp": "Wholesail networks LLC",
           "as": "AS20055 Wholesail networks LLC",
+          "mobile": false,
+          "proxy": false,
+          "hosting": false
+        }
+      }
+    },
+    {
+      "id": "a6f7b580-05b8-400b-a737-232a465de0fa",
+      "watchTargetId": "ec2a39ff-d3b1-4c1f-9f9c-49ada66a281c",
+      "productUrl": "https://www.emag.bg/skechers-mrezhesti-sportni-obuvki-chill-edge-sys-sintetika-cherven-cheren-39-5-118106-bbk-39-5/pd/DJ1M6TYBM/?ref=infinite_scroll_personalized_0_16&provider=rec&recid=rec_115_1593e09d6ea63046183674a658b4924ce4d9336cab7bfd0d84e1f4ae7f0481a4_1798321457&scenario_ID=115&meta_scenario_id=7",
+      "hostname": "www.emag.bg",
+      "pageTitle": "Skechers, Мрежести спортни обувки Chill Edge със синтетика, Червен, Черен, 39.5 - eMAG.bg",
+      "productName": "Skechers, Мрежести спортни обувки Chill Edge със синтетика, Червен, Черен, 39.5 - eMAG.bg",
+      "selector": "[data-test=\"main-price\"]",
+      "priceText": "60,52 €",
+      "selectedText": "60,52 €",
+      "currency": "EUR",
+      "price": {
+        "amount": 60.52,
+        "currency": "EUR"
+      },
+      "capturedAt": "2026-12-27T09:39:11.576Z",
+      "viewport": null,
+      "screenshotUrl": null,
+      "status": "unchanged",
+      "errorMessage": null,
+      "changeType": "unchanged",
+      "priceKey": "60.52|EUR",
+      "network": {
+        "route": "proxy",
+        "ip": "78.90.186.231",
+        "isTor": false,
+        "checkedAt": "2026-12-27T09:39:23.474Z",
+        "error": null,
+        "provider": "custom",
+        "exit": {
+          "countryCode": "BG",
+          "country": "Bulgaria",
+          "isp": "A1 Bulgaria EAD",
+          "as": "AS29580 A1 Bulgaria EAD",
+          "mobile": false,
+          "proxy": false,
+          "hosting": false
+        }
+      }
+    },
+    {
+      "id": "cef20fb4-9bf4-4727-825f-f0318080673c",
+      "watchTargetId": "2d1c9058-8245-41bc-8fac-a5b5a7ae03a7",
+      "productUrl": "https://www.imot.bg/obiava-1a177445310801109-prodava-ednostaen-apartament-grad-vratsa-dabnika",
+      "hostname": "www.imot.bg",
+      "pageTitle": "Продава 1-СТАЕН в град Враца, Дъбника - 40 кв.м / 49 800 €, ИМОТИ ЦВЕТКОВ :: imot.bg Обява 801109",
+      "productName": "saniran 8/8 etaj orbita",
+      "selector": "div.Price",
+      "priceText": "49 800 € (1 245 €/m2)",
+      "selectedText": "49 800 € (1 245 €/m2)",
+      "currency": "EUR",
+      "price": {
+        "amount": 49800,
+        "currency": "EUR"
+      },
+      "capturedAt": "2026-12-27T09:39:25.981Z",
+      "viewport": null,
+      "screenshotUrl": null,
+      "status": "unchanged",
+      "errorMessage": null,
+      "changeType": "unchanged",
+      "priceKey": "49800.00|EUR",
+      "network": {
+        "route": "direct",
+        "ip": "20.59.22.214",
+        "isTor": false,
+        "checkedAt": "2026-12-27T09:39:31.907Z",
+        "error": null,
+        "exit": {
+          "countryCode": "US",
+          "country": "United States",
+          "isp": "Microsoft Corporation",
+          "as": "AS8075 Microsoft Corporation",
+          "mobile": false,
+          "proxy": false,
+          "hosting": true
+        }
+      }
+    },
+    {
+      "id": "6e2bf823-6081-437e-90a2-2d6d99347181",
+      "watchTargetId": "aecfb56e-1360-48e6-885c-c1124fdcf8d5",
+      "productUrl": "https://www.imot.bg/obiava-1a178583428593096-prodava-ednostaen-apartament-grad-vratsa-dabnika",
+      "hostname": "www.imot.bg",
+      "pageTitle": "Продава 1-СТАЕН в град Враца, Дъбника - 35 кв.м / 50 000 €, ЦВЕТИ М КОМЕРС :: imot.bg Обява 593096",
+      "productName": "tec tavan",
+      "selector": "div.Price",
+      "priceText": "50 000 € История на цената (1 429 €/m2)",
+      "selectedText": "50 000 € История на цената (1 429 €/m2)",
+      "currency": "EUR",
+      "price": {
+        "amount": 50000,
+        "currency": "EUR"
+      },
+      "capturedAt": "2026-12-27T09:39:32.965Z",
+      "viewport": null,
+      "screenshotUrl": null,
+      "status": "unchanged",
+      "errorMessage": null,
+      "changeType": "unchanged",
+      "priceKey": "50000.00|EUR",
+      "network": {
+        "route": "direct",
+        "ip": "20.59.22.214",
+        "isTor": false,
+        "checkedAt": "2026-12-27T09:39:31.907Z",
+        "error": null,
+        "exit": {
+          "countryCode": "US",
+          "country": "United States",
+          "isp": "Microsoft Corporation",
+          "as": "AS8075 Microsoft Corporation",
+          "mobile": false,
+          "proxy": false,
+          "hosting": true
+        }
+      }
+    },
+    {
+      "id": "44de061d-f211-4c08-9a19-002988999498",
+      "watchTargetId": "277dee46-a8a8-4c05-943d-4aed5f71a65a",
+      "productUrl": "https://www.imot.bg/obiava-1a179312194157346-prodava-ednostaen-apartament-grad-vratsa-dabnika",
+      "hostname": "www.imot.bg",
+      "pageTitle": "Продава 1-СТАЕН в град Враца, Дъбника - 40 кв.м / 53 000 € :: imot.bg Обява 157346",
+      "productName": "tec 8/8 etaj",
+      "selector": "div.Price",
+      "priceText": "53 000 € История на цената (1 325 €/m2)",
+      "selectedText": "53 000 € История на цената (1 325 €/m2)",
+      "currency": "EUR",
+      "price": {
+        "amount": 53000,
+        "currency": "EUR"
+      },
+      "capturedAt": "2026-12-27T09:39:37.678Z",
+      "viewport": null,
+      "screenshotUrl": null,
+      "status": "unchanged",
+      "errorMessage": null,
+      "changeType": "unchanged",
+      "priceKey": "53000.00|EUR",
+      "network": {
+        "route": "direct",
+        "ip": "20.59.22.214",
+        "isTor": false,
+        "checkedAt": "2026-12-27T09:39:31.907Z",
+        "error": null,
+        "exit": {
+          "countryCode": "US",
+          "country": "United States",
+          "isp": "Microsoft Corporation",
+          "as": "AS8075 Microsoft Corporation",
+          "mobile": false,
+          "proxy": false,
+          "hosting": true
+        }
+      }
+    },
+    {
+      "id": "b9a58e5d-7d96-41ef-852a-9bbb94d37815",
+      "watchTargetId": "d0ca1f13-9534-42bc-ab7e-26e55bc41644",
+      "productUrl": "https://www.ozone.bg/product/gakb0001927n-1/",
+      "hostname": "www.ozone.bg",
+      "pageTitle": "Клавиатура A4Tech - Fstyler FBK23 AS, безжична, черна | Преоценен-Изгодна цена | Ozone.bgowl-arrow-prev",
+      "productName": "Клавиатура A4Tech - Fstyler FBK23 AS, безжична, черна",
+      "selector": "[data-sku=\"GAKB0001927N$1\"] > div.price-box > p.special-price > span.price",
+      "priceText": "15,99 €",
+      "selectedText": "15,99 €",
+      "currency": "EUR",
+      "price": {
+        "amount": 15.99,
+        "currency": "EUR"
+      },
+      "capturedAt": "2026-12-27T09:39:45.843Z",
+      "viewport": null,
+      "screenshotUrl": null,
+      "status": "unchanged",
+      "errorMessage": null,
+      "changeType": "unchanged",
+      "priceKey": "15.99|EUR",
+      "network": {
+        "route": "proxy",
+        "ip": "78.90.186.231",
+        "isTor": false,
+        "checkedAt": "2026-12-27T09:39:23.474Z",
+        "error": null,
+        "provider": "custom",
+        "exit": {
+          "countryCode": "BG",
+          "country": "Bulgaria",
+          "isp": "A1 Bulgaria EAD",
+          "as": "AS29580 A1 Bulgaria EAD",
           "mobile": false,
           "proxy": false,
           "hosting": false
