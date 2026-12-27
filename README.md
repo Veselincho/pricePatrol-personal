@@ -115,12 +115,15 @@ that happens, route checks through a residential HTTP proxy instead:
 
 The provider behind the proxy route is chosen once per repository via
 the non-secret Actions variable `PROXY_PROVIDER` (Settings → Secrets
-and variables → Variables): unset or `custom` uses the `PROXY_URL`
-secret above (default); `vpngate` creates a free volunteer VPN tunnel
-inside the Actions job (no account or secret needed — slower and less
-reliable, candidates are preflighted and may disappear between runs);
-`vpngate-then-custom` falls back to the secret when no VPNGate
-candidate passes preflight. The per-product mode decides *when* the
+and variables → Variables). The default needs no setting at all: when
+the variable is unset (a plain fork), the workflow tries the free
+VPNGate volunteer tunnel first (no account or secret needed — slower
+and less reliable, candidates are preflighted and may disappear
+between runs) and falls back to the `PROXY_URL` secret above when no
+candidate passes and a secret is configured. `vpngate` and
+`vpngate-then-custom` mean the same and are kept for clarity. Set the
+variable to `custom` only to skip VPNGate entirely and use the secret
+alone. The per-product mode decides *when* the
 proxy route is used in every case, so `Auto` spends paid/free proxy
 traffic only on blocked checks. For VPNGate candidates, preflight
 smokes the homepages of tracked products that currently need the
