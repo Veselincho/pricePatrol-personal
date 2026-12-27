@@ -10,11 +10,14 @@
 # Tries up to VPNGATE_MAX_TRIES candidates (default 4). A candidate is
 # accepted only when the tunnel completes and the exit IP changes;
 # when tracked products currently need the proxy route (latest error
-# or Always mode), at least one of their homepages must also answer
-# HTTP 200 within 15 seconds through the tunnel. VPNGATE_SMOKE_URL
-# overrides that smoke list with a single URL. Exits non-zero when no
-# candidate passes; the workflow step is continue-on-error and the
-# monitor then falls back to the PROXY_URL secret when configured.
+# or Always mode), at least one of their homepages must also produce
+# any HTTP response through the tunnel within 15 seconds. The smoke
+# status itself is only a diagnostic: a curl 403/511 does not predict
+# the Camoufox result, so the monitor remains the per-product judge.
+# VPNGATE_SMOKE_URL overrides that smoke list with a single URL.
+# Exits non-zero when no candidate passes; the workflow step is
+# continue-on-error and the monitor then falls back to the PROXY_URL
+# secret when one is configured.
 set -u
 
 NS_NAME=vpnproxy
@@ -242,9 +245,10 @@ for i in $(seq 0 $((TRIES - 1))); do
   CLASS_LINE=$(curl -s --max-time 10 "http://ip-api.com/json/$EXIT_IP?fields=status,countryCode,isp,as,mobile,proxy,hosting,query" || true)
   log "tunnel OK exit=$EXIT_IP class=$CLASS_LINE"
 
-  # Site smoke: the tunnel is useful for this run only if at least
-  # one proxy-needing tracked homepage answers through it quickly.
-  # With no relevant hosts, the generic tunnel check above is enough.
+  # Site smoke: reachability evidence only. Any HTTP response within
+  # the time budget counts; status codes from curl do not predict the
+  # Camoufox outcome (sites answer curl and browsers differently), so
+  # a fast 403/511 must not reject an otherwise working tunnel.
   SMOKE_OK=0
   if [ -s "$WORK/smoke-hosts.txt" ]; then
     while IFS= read -r SMOKE_URL_ONE || [ -n "$SMOKE_URL_ONE" ]; do
@@ -253,12 +257,12 @@ for i in $(seq 0 $((TRIES - 1))); do
       SMOKE_CODE=$(echo "$SMOKE" | cut -d: -f1)
       SMOKE_TIME=$(echo "$SMOKE" | cut -d: -f2)
       log "smoke $SMOKE_URL_ONE -> code=$SMOKE_CODE time=${SMOKE_TIME}s"
-      if [ "$SMOKE_CODE" = "200" ] && awk "BEGIN{exit !($SMOKE_TIME <= 15)}" 2>/dev/null; then
+      if [ -n "$SMOKE_CODE" ] && [ "$SMOKE_CODE" != "000" ] && awk "BEGIN{exit !($SMOKE_TIME <= 15)}" 2>/dev/null; then
         SMOKE_OK=1
       fi
     done < "$WORK/smoke-hosts.txt"
     if [ "$SMOKE_OK" != "1" ]; then
-      log "candidate rejected by smoke test"
+      log "candidate rejected: no relevant site reachable through tunnel"
       dump_logs
       cleanup_ns
       continue
