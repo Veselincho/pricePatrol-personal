@@ -122,8 +122,13 @@ reliable, candidates are preflighted and may disappear between runs);
 `vpngate-then-custom` falls back to the secret when no VPNGate
 candidate passes preflight. The per-product mode decides *when* the
 proxy route is used in every case, so `Auto` spends paid/free proxy
-traffic only on blocked checks. Optionally set `VPNGATE_SMOKE_URL`
-to the homepage used for VPN candidate preflight.
+traffic only on blocked checks. For VPNGate candidates, preflight
+smokes the homepages of tracked products that currently need the
+proxy (latest attempt errored, or mode `Always`) and accepts a
+candidate when the tunnel works and at least one of those sites
+answers in time; with no such products, the generic tunnel check
+alone decides. Set `VPNGATE_SMOKE_URL` to override the smoke list
+with a single homepage.
 
 Security rules:
 
