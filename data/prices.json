@@ -16,14 +16,14 @@
       "lastKnownPriceAmount": 50000,
       "lastKnownCurrency": "EUR",
       "lastKnownScreenshotUrl": "/data/screenshots/aecfb56e-20261225_163129.png",
-      "lastCheckedAt": "2027-01-02T05:53:05.100Z",
+      "lastCheckedAt": "2027-01-02T18:13:03.259Z",
       "lastChangedAt": "2026-12-25T15:38:41.054Z",
       "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": false,
       "proxyMode": "auto",
       "createdAt": "2026-12-25T15:37:46.648Z",
-      "updatedAt": "2027-01-02T05:53:08.793Z"
+      "updatedAt": "2027-01-02T18:13:06.748Z"
     },
     {
       "id": "277dee46-a8a8-4c05-943d-4aed5f71a65a",
@@ -41,14 +41,14 @@
       "lastKnownPriceAmount": 53000,
       "lastKnownCurrency": "EUR",
       "lastKnownScreenshotUrl": "/data/screenshots/277dee46-20261225_163154.png",
-      "lastCheckedAt": "2027-01-02T05:53:08.795Z",
+      "lastCheckedAt": "2027-01-02T18:12:59.150Z",
       "lastChangedAt": "2026-12-25T15:42:26.295Z",
       "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": false,
       "proxyMode": "auto",
       "createdAt": "2026-12-25T15:38:38.026Z",
-      "updatedAt": "2027-01-02T05:53:12.471Z"
+      "updatedAt": "2027-01-02T18:13:03.257Z"
     },
     {
       "id": "2d1c9058-8245-41bc-8fac-a5b5a7ae03a7",
@@ -66,14 +66,14 @@
       "lastKnownPriceAmount": 49800,
       "lastKnownCurrency": "EUR",
       "lastKnownScreenshotUrl": "/data/screenshots/2d1c9058-20261225_163117.png",
-      "lastCheckedAt": "2027-01-02T05:53:01.146Z",
+      "lastCheckedAt": "2027-01-02T18:13:06.749Z",
       "lastChangedAt": "2026-12-25T15:41:56.055Z",
       "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": false,
       "proxyMode": "auto",
       "createdAt": "2026-12-25T15:39:31.333Z",
-      "updatedAt": "2027-01-02T05:53:05.089Z"
+      "updatedAt": "2027-01-02T18:13:09.690Z"
     },
     {
       "id": "d0ca1f13-9534-42bc-ab7e-26e55bc41644",
@@ -95,14 +95,14 @@
       "lastKnownPriceAmount": 15.99,
       "lastKnownCurrency": "EUR",
       "lastKnownScreenshotUrl": "/data/screenshots/d0ca1f13-20261229_143447.png",
-      "lastCheckedAt": "2027-01-02T05:53:15.103Z",
+      "lastCheckedAt": "2027-01-02T18:12:51.999Z",
       "lastChangedAt": "2026-12-26T20:04:01.048Z",
       "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": false,
       "proxyMode": "auto",
       "createdAt": "2026-12-26T20:03:09.024Z",
-      "updatedAt": "2027-01-02T05:53:27.690Z"
+      "updatedAt": "2027-01-02T18:12:59.147Z"
     },
     {
       "id": "43553db0-0127-4d44-b7f8-b003cd63295a",
@@ -124,14 +124,14 @@
       "lastKnownPriceAmount": 70,
       "lastKnownCurrency": "EUR",
       "lastKnownScreenshotUrl": "/data/screenshots/43553db0-20261231_101745.png",
-      "lastCheckedAt": "2027-01-02T05:52:53.916Z",
+      "lastCheckedAt": "2027-01-02T18:13:09.692Z",
       "lastChangedAt": "2026-12-31T10:17:45.611Z",
       "lastStatus": "unchanged",
       "baselineRequested": false,
       "screenshotOnEveryCheck": false,
       "proxyMode": "auto",
       "createdAt": "2026-12-31T10:16:00.722Z",
-      "updatedAt": "2027-01-02T05:53:01.142Z"
+      "updatedAt": "2027-01-02T18:13:13.820Z"
     }
   ],
   "snapshots": [
@@ -7996,6 +7996,202 @@
           "mobile": false,
           "proxy": true,
           "hosting": false
+        }
+      }
+    },
+    {
+      "id": "42ebda65-41d5-4759-843f-9a71f2daba44",
+      "watchTargetId": "d0ca1f13-9534-42bc-ab7e-26e55bc41644",
+      "productUrl": "https://www.ozone.bg/product/gakb0001927n-1/",
+      "hostname": "www.ozone.bg",
+      "pageTitle": "Клавиатура A4Tech - Fstyler FBK23 AS, безжична, черна | Преоценен-Изгодна цена | Ozone.bgowl-arrow-prev",
+      "productName": "Клавиатура A4Tech - Fstyler FBK23 AS, безжична, черна",
+      "selector": "[data-sku=\"GAKB0001927N$1\"] > div.price-box > p.special-price > span.price",
+      "priceText": "15,99 €",
+      "selectedText": "15,99 €",
+      "currency": "EUR",
+      "price": {
+        "amount": 15.99,
+        "currency": "EUR"
+      },
+      "capturedAt": "2027-01-02T18:12:51.999Z",
+      "viewport": null,
+      "screenshotUrl": null,
+      "status": "unchanged",
+      "errorMessage": null,
+      "changeType": "unchanged",
+      "priceKey": "15.99|EUR",
+      "network": {
+        "route": "proxy",
+        "ip": "86.248.109.221",
+        "isTor": false,
+        "checkedAt": "2027-01-02T18:12:57.444Z",
+        "error": null,
+        "provider": "vpngate",
+        "exit": {
+          "countryCode": "FR",
+          "country": "France",
+          "isp": "Orange",
+          "as": "AS3215 Orange S.A.",
+          "mobile": false,
+          "proxy": false,
+          "hosting": false
+        }
+      }
+    },
+    {
+      "id": "a992693c-449e-4b0a-a489-50fe7fd72603",
+      "watchTargetId": "277dee46-a8a8-4c05-943d-4aed5f71a65a",
+      "productUrl": "https://www.imot.bg/obiava-1a179312194157346-prodava-ednostaen-apartament-grad-vratsa-dabnika",
+      "hostname": "www.imot.bg",
+      "pageTitle": "Продава 1-СТАЕН в град Враца, Дъбника - 40 кв.м / 53 000 € :: imot.bg Обява 157346",
+      "productName": "tec 8/8 etaj",
+      "selector": "div.Price",
+      "priceText": "53 000 € История на цената (1 325 €/m2)",
+      "selectedText": "53 000 € История на цената (1 325 €/m2)",
+      "currency": "EUR",
+      "price": {
+        "amount": 53000,
+        "currency": "EUR"
+      },
+      "capturedAt": "2027-01-02T18:12:59.150Z",
+      "viewport": null,
+      "screenshotUrl": null,
+      "status": "unchanged",
+      "errorMessage": null,
+      "changeType": "unchanged",
+      "priceKey": "53000.00|EUR",
+      "network": {
+        "route": "direct",
+        "ip": "44.228.147.113",
+        "isTor": false,
+        "checkedAt": "2027-01-02T18:13:02.401Z",
+        "error": null,
+        "exit": {
+          "countryCode": "US",
+          "country": "United States",
+          "isp": "Amazon.com, Inc.",
+          "as": "AS16509 Amazon.com, Inc.",
+          "mobile": false,
+          "proxy": false,
+          "hosting": true
+        }
+      }
+    },
+    {
+      "id": "1efe6436-9a35-425c-bf6a-1527e62e8685",
+      "watchTargetId": "aecfb56e-1360-48e6-885c-c1124fdcf8d5",
+      "productUrl": "https://www.imot.bg/obiava-1a178583428593096-prodava-ednostaen-apartament-grad-vratsa-dabnika",
+      "hostname": "www.imot.bg",
+      "pageTitle": "Продава 1-СТАЕН в град Враца, Дъбника - 35 кв.м / 50 000 €, ЦВЕТИ М КОМЕРС :: imot.bg Обява 593096",
+      "productName": "tec tavan",
+      "selector": "div.Price",
+      "priceText": "50 000 € История на цената (1 429 €/m2)",
+      "selectedText": "50 000 € История на цената (1 429 €/m2)",
+      "currency": "EUR",
+      "price": {
+        "amount": 50000,
+        "currency": "EUR"
+      },
+      "capturedAt": "2027-01-02T18:13:03.259Z",
+      "viewport": null,
+      "screenshotUrl": null,
+      "status": "unchanged",
+      "errorMessage": null,
+      "changeType": "unchanged",
+      "priceKey": "50000.00|EUR",
+      "network": {
+        "route": "direct",
+        "ip": "44.228.147.113",
+        "isTor": false,
+        "checkedAt": "2027-01-02T18:13:02.401Z",
+        "error": null,
+        "exit": {
+          "countryCode": "US",
+          "country": "United States",
+          "isp": "Amazon.com, Inc.",
+          "as": "AS16509 Amazon.com, Inc.",
+          "mobile": false,
+          "proxy": false,
+          "hosting": true
+        }
+      }
+    },
+    {
+      "id": "22f7e0bc-4eb8-43f3-ab85-26fa9927e25a",
+      "watchTargetId": "2d1c9058-8245-41bc-8fac-a5b5a7ae03a7",
+      "productUrl": "https://www.imot.bg/obiava-1a177445310801109-prodava-ednostaen-apartament-grad-vratsa-dabnika",
+      "hostname": "www.imot.bg",
+      "pageTitle": "Продава 1-СТАЕН в град Враца, Дъбника - 40 кв.м / 49 800 €, ИМОТИ ЦВЕТКОВ :: imot.bg Обява 801109",
+      "productName": "saniran 8/8 etaj orbita",
+      "selector": "div.Price",
+      "priceText": "49 800 € (1 245 €/m2)",
+      "selectedText": "49 800 € (1 245 €/m2)",
+      "currency": "EUR",
+      "price": {
+        "amount": 49800,
+        "currency": "EUR"
+      },
+      "capturedAt": "2027-01-02T18:13:06.749Z",
+      "viewport": null,
+      "screenshotUrl": null,
+      "status": "unchanged",
+      "errorMessage": null,
+      "changeType": "unchanged",
+      "priceKey": "49800.00|EUR",
+      "network": {
+        "route": "direct",
+        "ip": "44.228.147.113",
+        "isTor": false,
+        "checkedAt": "2027-01-02T18:13:02.401Z",
+        "error": null,
+        "exit": {
+          "countryCode": "US",
+          "country": "United States",
+          "isp": "Amazon.com, Inc.",
+          "as": "AS16509 Amazon.com, Inc.",
+          "mobile": false,
+          "proxy": false,
+          "hosting": true
+        }
+      }
+    },
+    {
+      "id": "91a12dc8-b77c-47aa-bdf5-1ea8fbb0cbfb",
+      "watchTargetId": "43553db0-0127-4d44-b7f8-b003cd63295a",
+      "productUrl": "https://bazar.bg/obiava-51562997/monitor-televizor",
+      "hostname": "bazar.bg",
+      "pageTitle": "Монитор+телевизор в Телевизори в гр. Враца - ID51562997 | Bazar.bg",
+      "productName": "Монитор+телевизор в Телевизори в гр. Враца - ID51562997",
+      "selector": "[itemprop=\"price\"] > div.price-value > div.current-price",
+      "priceText": "70 €",
+      "selectedText": "70 €",
+      "currency": "EUR",
+      "price": {
+        "amount": 70,
+        "currency": "EUR"
+      },
+      "capturedAt": "2027-01-02T18:13:09.692Z",
+      "viewport": null,
+      "screenshotUrl": null,
+      "status": "unchanged",
+      "errorMessage": null,
+      "changeType": "unchanged",
+      "priceKey": "70.00|EUR",
+      "network": {
+        "route": "direct",
+        "ip": "44.228.147.113",
+        "isTor": false,
+        "checkedAt": "2027-01-02T18:13:02.401Z",
+        "error": null,
+        "exit": {
+          "countryCode": "US",
+          "country": "United States",
+          "isp": "Amazon.com, Inc.",
+          "as": "AS16509 Amazon.com, Inc.",
+          "mobile": false,
+          "proxy": false,
+          "hosting": true
         }
       }
     }
